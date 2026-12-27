@@ -29,4 +29,4 @@
 
 - 目录骨架、上游架构规范与 Git 跟踪同步机制（`upstream.lock.json`、`models/manifest.json`、`sync.sh`）已就绪。
 - `00-7` 阶段已启用 `llama.cpp@3ea58b1` 桌面观测基线（详见 `labs/llama-desktop-lab/README.md`）；本机是否已完成克隆、编译与下载请直接运行 `./edge-ai/sync.sh --status` 核验。
-- 轻录为工作名。[原型](../prototype/edge-ai/README.md)记录原方案，待[产品讨论](../docs/edge-ai/product/product-exploration.md)与文档确认后更新。原生编码尚未启动。上游二开与端云评测按需另行授权。
+- 折角为暂定名。按[调研清单](../docs/edge-ai/product/product-exploration.md)查接入边界，[原型](../prototype/edge-ai/README.md)仍为轻录 Demo。原生编码尚未启动。上游二开与端云评测按需另行授权。

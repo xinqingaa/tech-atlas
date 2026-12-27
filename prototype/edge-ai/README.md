@@ -1,10 +1,10 @@
 # 轻录 SnapNote — 端侧多模态记录与调试原型（v1 纯离线）
 
-本目录存放第二阶段自研 Android 应用 **「轻录 · SnapNote」** 的高保真单文件 HTML 交互原型（[index.html](index.html)），供回看旧方案。轻录为工作名，见[当前产品讨论](../../docs/edge-ai/product/product-exploration.md)。待产品文档与交互流程确认后由学习者更新原型，再走查并回写差异。现有页面不代表新方案已通过评审。
+本目录存放第二阶段自研 Android 应用 **「轻录 · SnapNote」** 的高保真单文件 HTML 交互原型（[index.html](index.html)），供回看旧方案。新产品暂名折角，见[产品方案](../../docs/edge-ai/product/product.md)与[调研清单](../../docs/edge-ai/product/product-exploration.md)。待产品文档与交互流程确认后由学习者更新原型，再走查并回写差异。现有页面不代表新方案已通过评审。
 
 - **产品定位（v1 纯本地离线）**：面向日常随手录音、拍图与备忘的 100% 离线个人多模态助手——以**语音**与**视觉**为主角，以轻检索（FTS5 + 轻量向量）为隐形底座，以结构化提炼与 HITL 受控行动收口；端云结合整体滞后至远期阶段。
 - **工业设计气质**：前台采用极简 Apple 风格浅/深色系统，彻底去冗余标题与说明书文案；后台收口一套深色精密仪器风格的 **4 子台端侧 AI Debug 调试平台**。
-- **独立设计基准**：本原型对应 [产品方案](../../docs/edge-ai/product/product.md) 与 [交互设计](../../docs/edge-ai/product/design.md)，与 [海港原型](../harbor/README.md) 及 [通用阅读器](../../tools/reader/README.md) 完全解耦。
+- **独立设计基准**：本原型对应轻录的[原版交互设计](../../docs/edge-ai/product/design.md)，与 [海港原型](../harbor/README.md) 及 [通用阅读器](../../tools/reader/README.md) 完全解耦。
 
 **评审状态**：原方案尚未通过评审。更新后按实际功能复核[交互设计](../../docs/edge-ai/product/design.md)第六节逐项核验。浏览器演示不能证明 Android 推理、权限、进程恢复或真机性能已通过验收。
 

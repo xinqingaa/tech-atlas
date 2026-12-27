@@ -30,18 +30,18 @@
 
 [原理与专题](docs/android/README.md) · [原生能力地图](docs/native.md) · [产品与架构](docs/android/product/README.md) · [交互原型](prototype/harbor/README.md) · [读码指南](kotlin-app/docs/code-reading-and-review.md) · [调试手册](kotlin-app/docs/modify-and-debug.md)
 
-## Edge AI · 端侧推理与轻录 SnapNote
+## Edge AI · 端侧推理与折角
 
-沿模型前向计算、内存占用和异构执行理解手机推理。基础八篇供反复回查，十六篇应用工程专题已规划。以轻录 SnapNote（工作名）为基础完善轻量个人记录与信息处理工具，主引擎沿用 `llama.cpp`。下一步讨论命名、功能与流程。
+沿模型前向计算、内存占用和异构执行理解手机推理。基础八篇供反复回查，十六篇应用工程专题已规划。折角（暂定名）沿用轻录的记录与问答体验，增加 Android 分享、四类资料接入和联合处理。主引擎沿用 `llama.cpp`。下一步核实来源应用的接入条件。
 
-[学习指南](docs/edge-ai/README.md) · [课程大纲](docs/edge-ai/guide/curriculum.md) · [技术调研手册](docs/edge-ai/guide/open-source-study.md) · [当前产品讨论](docs/edge-ai/product/product-exploration.md) · [产品方案](docs/edge-ai/product/product.md) · [原型与评审状态](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md)
+[学习指南](docs/edge-ai/README.md) · [课程大纲](docs/edge-ai/guide/curriculum.md) · [技术调研手册](docs/edge-ai/guide/open-source-study.md) · [折角产品方案](docs/edge-ai/product/product.md) · [调研清单](docs/edge-ai/product/product-exploration.md) · [原型与评审状态](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md)
 
 ## 仓库目录与职责
 
 | 位置 | 查找内容 |
 | --- | --- |
 | [docs/](docs/README.md) | 领域正文、学习指南、产品与架构设计 |
-| [prototype/](prototype/README.md) | 海港与轻录的独立交互原型 |
+| [prototype/](prototype/README.md) | 海港原型与折角的前身轻录 Demo |
 | [kotlin-app/](kotlin-app/README.md) · [shared/services/](shared/services/README.md) | 海港客户端、共享模拟服务与[接口契约](shared/services/docs/api.md) |
 | [edge-ai/](edge-ai/README.md) | 上游版本、实验补丁、模型清单、评测与自研工程 |
 | [tools/reader/](tools/reader/README.md) · [.agents/skills/](.agents/skills/) | 阅读器与协作工具。生成的 `dist/` 不入 Git |

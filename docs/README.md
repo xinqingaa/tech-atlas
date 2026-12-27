@@ -20,7 +20,7 @@
 
 - **Flutter**　从[案例全景](flutter/README.md#项目全景导览)了解 YouFi、Flutter Monitor 和 ProtoBridge 的背景，按[问题索引](flutter/README.md#按问题速查)回查。案例已写入本仓文档，无需访问外部项目。
 - **Android**　从[九大原生能力域](native.md)定位平台机制。复盘海港时可对照[产品与架构](android/product/README.md)、[原型](../prototype/harbor/README.md)、[读码指南](../kotlin-app/docs/code-reading-and-review.md)、[共享服务契约](../shared/services/docs/api.md)与[调试手册](../kotlin-app/docs/modify-and-debug.md)。
-- **端侧 AI**　查学习依赖看[大纲](edge-ai/guide/curriculum.md)，查版本和复现步骤看[工程入口](../edge-ai/README.md)与[实验目录](../edge-ai/labs/README.md)。先看[当前产品讨论](edge-ai/product/product-exploration.md)，评审时依次核对[产品方案](edge-ai/product/product.md)、[交互设计](edge-ai/product/design.md)、[原型说明](../prototype/edge-ai/README.md)与[工程架构](edge-ai/product/architecture.md)。
+- **端侧 AI**　查学习依赖看[大纲](edge-ai/guide/curriculum.md)，查版本和复现步骤看[工程入口](../edge-ai/README.md)与[实验目录](../edge-ai/labs/README.md)。评审时依次核对[折角产品方案](edge-ai/product/product.md)、[调研清单](edge-ai/product/product-exploration.md)、[交互设计](edge-ai/product/design.md)、[原型说明](../prototype/edge-ai/README.md)与[工程架构](edge-ai/product/architecture.md)。
 
 ## 目录怎么读
 
@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | `assets/`、`widgets/` | 正文引用的静态图与交互组件，按需设置 | [Android 配图](android/assets/) · [端侧 AI 交互组件](edge-ai/widgets/) |
 | `guide/` | 领域特有的学习路线、教法与拆解方法 | [教学方法](edge-ai/guide/pedagogy.md) · [技术调研手册](edge-ai/guide/open-source-study.md) |
-| `product/` | 本仓独立工程的产品、交互与架构约定 | [海港](android/product/) · [轻录](edge-ai/product/) |
+| `product/` | 本仓独立工程的产品、交互与架构约定 | [海港](android/product/) · [折角](edge-ai/product/product.md) |
 | 仓库根目录下的 `prototype/` 和工程目录 | 可点击原型、工程源码、运行与调试手册、实测记录 | [原型索引](../prototype/README.md) · [海港](../kotlin-app/README.md) · [端侧实验](../edge-ai/README.md) |
 
 维护时按[文档归属规则](../AGENTS.md#四文档归属与查阅顺序)选择位置。新增篇目先更新所属领域索引，只有出现新的跨领域问题或入口变化时才需要调整本页。

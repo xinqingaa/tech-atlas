@@ -67,7 +67,7 @@
 
 ## 七、自研产品讨论、评审与建设
 
-1. **产品讨论**　沿[当前共识](docs/edge-ai/product/product-exploration.md)梳理名称、真实任务、现有操作、期望结果与错误代价。区分首版、待验证和暂不做，教材案例不自动进入需求。
+1. **产品讨论**　从[产品方案](docs/edge-ai/product/product.md)中的真实任务、现有操作、期望结果与错误代价出发，按[调研清单](docs/edge-ai/product/product-exploration.md)核对待决条件。区分首版、待验证和暂不做，教材案例不自动进入需求。
 2. **产品文档**　由[产品方案](docs/edge-ai/product/product.md)统一承接定位、范围、主流程、异常恢复和验收例。[交互设计](docs/edge-ai/product/design.md)展开页面、状态与返回路径。涉及外部分享、资料留存和系统写入的未知条件要写清替代路径。
 3. **原型走查**　学习者依据文档更新[原型](prototype/edge-ai/README.md)。共同核对成功、取消、缺模型、权限失效和误识别等适用场景，把差异写回对应文档。正文何时启动见[学习位置](docs/edge-ai/README.md#edge-study-status)。
 4. **编码前评审**　先按选定功能复核[架构](docs/edge-ai/product/architecture.md)，明确模块边界、状态与资源所有权、并发取消和失败回收。需要证据时按第六节申请相应验证。产品、交互、原型和相关架构评审通过且明确授权后才编码。篇号、第三方二开或无关实验均不构成立项条件。

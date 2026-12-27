@@ -1,6 +1,6 @@
-# 自研 Android 应用（工作名轻录 SnapNote，原生工程未启动）
+# 自研 Android 应用（暂名折角，原生工程未启动）
 
-本目录为轻量个人记录与信息处理工具预留。四类输入与待决范围见[产品讨论稿](../../docs/edge-ai/product/product-exploration.md)。沿用 `llama.cpp` 作为主推理引擎，其他组件按功能需要评审。
+本目录为轻量个人记录与信息处理工具预留。行为与验收见[折角方案](../../docs/edge-ai/product/product.md)，未知项见[调研清单](../../docs/edge-ai/product/product-exploration.md)。沿用 `llama.cpp` 作为主推理引擎，其他组件按功能需要评审。
 
 ## 编码前核对
 
