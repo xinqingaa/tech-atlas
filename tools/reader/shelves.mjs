@@ -110,11 +110,11 @@ export const SHELVES = [
   {
     id: 'flutter',
     name: 'Flutter',
-    homeSummary: 'Dart / 引擎底座到七大架构实战 · 纯 Markdown',
+    homeSummary: 'Dart / 引擎底座到八大架构实战 · 纯 Markdown',
     cover: { bg: '#0d4f86', ink: '#9fd4ff', plate: 'tree', layers: 4 },
     eyebrow: '跨端客户端 · 已完整沉淀（直接编译自 docs/flutter/）',
-    heading: 'Flutter 知识体系与架构实战（10 篇 · 纯 Markdown）',
-    desc: '按「3 篇基础底座 + 7 篇问题导向架构实战」组织：先打穿 Dart 运行时与并发、Flutter 引擎与渲染交互、状态管理与工程交付，再围绕实时行情、跨语言通信、高频渲染、交易交互、启动包体、端侧监控与 AI 原型交付讲透成本拐点与排障闭环。',
+    heading: 'Flutter 知识体系与架构实战（11 篇 · 纯 Markdown）',
+    desc: '3 篇基础讲解 Dart 运行时、Flutter 渲染交互与状态管理。8 篇架构实战从实时行情、跨语言通信、高频渲染、交易交互、启动包体、端侧监控、AI 原型交付和 Agent 操作应用中剖析工程取舍。',
     source: {
       kind: 'readme-dir',
       dir: 'docs/flutter',
@@ -133,7 +133,7 @@ export const SHELVES = [
           id: 'flutter-scenarios',
           title: '二、架构实战',
           categoryName: '架构实战',
-          subtitle: '实时性、跨语言、渲染、交易、交付、监控与 AI 原型',
+          subtitle: '实时性、跨语言、渲染、交易、交付、监控、AI 原型与 Agent 自动化',
           detailHeadings: ['核心工程问题', '核心机制、边界与排障重心'],
         },
       ],

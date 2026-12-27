@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | **项目架构** | `docs/android/product/` + `docs/edge-ai/` + `docs/edge-ai/guide/` + `docs/edge-ai/product/` + 助手原型清单 | `manifest` | 13 篇上游产品、交互与工程架构规范，Mermaid 离线编译为矢量 SVG |
 | **原生 Android** | `docs/android/` | `readme-dir` | 10 篇原理正文（`00-1–00-3` + `01–07`）+ 2 张全景图 + 27 张单篇矢量 SVG |
-| **Flutter** | `docs/flutter/` | `readme-dir` | 10 篇纯 Markdown 正文（`00-1–00-3` 基础底座 + `01–07` 架构实战） |
+| **Flutter** | `docs/flutter/` | `readme-dir` | 11 篇纯 Markdown 正文（`00-1–00-3` 基础底座 + `01–08` 架构实战） |
 | **端侧 AI** | `docs/edge-ai/guide/curriculum.md` + `docs/edge-ai/` | `curriculum` | 24 篇大纲地图（`00-1–00-8` + `01–16`）+ 已成篇交互教材（SVG + `widgets/` 动画） |
 
 ## 续读与调试

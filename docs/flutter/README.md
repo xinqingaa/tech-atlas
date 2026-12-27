@@ -1,20 +1,22 @@
 # Flutter 知识体系与客户端架构实战
 
-[仓库首页](../../README.md) · [全仓知识索引](../README.md) · [篇目总览](#篇目总览) · [按问题速查](#按问题速查) · 10/10 篇已定稿
+[仓库首页](../../README.md) · [全仓知识索引](../README.md) · [篇目总览](#篇目总览) · [按问题速查](#按问题速查) · 11 篇 · 3 篇基础 + 8 篇架构实战
 
-这里通过 YouFi、Flutter Monitor 和 ProtoBridge 复盘跨端客户端的架构选择。基础篇解释 Dart 运行时、Flutter 渲染与状态管理，场景篇追踪这些机制如何影响交易、监控与交付。案例背景与判断依据均在本目录，仓库不维护独立 Flutter 应用。
+这里通过 YouFi、Flutter Monitor、ProtoBridge 和 Flutter 应用自动化实践复盘跨端客户端的架构选择。基础篇解释 Dart 运行时、Flutter 渲染与状态管理，场景篇追踪这些机制如何影响交易、监控、交付与运行验证。案例背景与判断依据均在本目录，仓库不维护独立 Flutter 应用。
 
 - **写作约定**：全系列采用纯 Markdown 正文，不附围栏代码块，关键 API、类名、协议与技术名词均使用行内代码标注（如 `MethodChannel`、`Dart FFI`、`RepaintBoundary`、`FlowSheet`）；正文零内联跨文档跳转，前置与延伸链接统一沉底。
-- **阅读入口**：本目录 10 篇正文由全仓 HTML 阅读器直接编译，运行 `./read.sh` 后进入 **Flutter** 书架即可精读；Git 仍只保留标准 Markdown。
+- **阅读入口**：本目录 11 篇正文由全仓 HTML 阅读器直接编译，运行 `./read.sh` 后进入 **Flutter** 书架即可精读；Git 仍只保留标准 Markdown。
 
 ---
 
 ## 项目全景导览
 
-本目录 7 篇架构实战围绕三类真实工程战场展开：
+本目录 8 篇架构实战围绕四类工程问题展开。
+
 - **YouFi（金融交易客户端 · 覆盖 `01`–`05`）**：主线可概括为 **“一个底座、四个业务压力场、四类客户端治理”**——以 `HTTP`/`Protobuf`、`Hive` 与两条相反方向 `Dart FFI`（原生长连接 `WebSocket` + 自建 C++ 期权计算库）、`MethodChannel`（定制生物识别与系统能力）、`WebView Bridge`（H5 混合能力）为底座；在**实时行情、K 线图表、期权链长列表、下单交易流**四个压力场里，完成首屏零白屏与多源防倒退、高频自绘与批量算力调度、保活与后台解耦、安全前置校验与返回栈治理、以及启动、缓存、`CMake` 双端原生构建和 Android Release 包体发布闭环。
 - **Flutter Monitor（端侧可观测性方案 · 对应 `06`）**：以统一 `EventEnvelope` 与 `Session`/`Trace`/`Span`/`Breadcrumb` 串起错误、启动、页面实例、HTTP 流与业务动作，重点解决跨页异步归错账、主线程观测者效应、错误风暴折叠与 `SQLite` 离线有界队列防毒丸死锁。
 - **ProtoBridge（AI Coding 原型高还原交付系统 · 对应 `07`）**：以 `PBWork` 双界面（`Workbench` / `Runtime`）为基础，通过显式完整性契约、不可变 `Evidence`/`Handoff`、`MCP` 五层渐进消费、Flutter `Target` 只读适配、`Consumer Contract` 单一规则源与五维义务强制验收，把 AI 写 UI 改造成可审计、可复现的工程流程。
+- **Flutter 应用自动化（对应 `08`）**：结合 Flutter Copilot 和 Flutter Runner 的工程实践，从官方 Dart MCP、应用内扩展与 Android 设备输入的取舍出发，设计一套让 Agent 操作、调试和回归 Flutter 应用的工具，并说明如何与 Flutter Monitor 关联排障。
 
 ---
 
@@ -28,7 +30,7 @@
 | [00-2 Flutter 引擎架构、三棵树复用与渲染交互底层](00-2-flutter-framework-rendering-ui.md) | UI/Raster 双线程与 `Impeller` 边界、`Element.updateChild` 与 `GlobalKey` 重挂载、`RelayoutBoundary` 四大阻断条件、`RepaintBoundary` 与 `saveLayer` 离屏切换、`Sliver` 视口、`GestureArena` 与 `PopScope` 重入崩溃 | 解决“三棵树精确复用规则、为什么紧约束能阻断布局扩散、以及合成与手势的真实成本” |
 | [00-3 Flutter 状态管理底层机制与工程底座](00-3-state-management-and-engineering.md) | 状态四层归属、`InheritedWidget` O(1) 哈希查找、`Provider`/`Riverpod`/`Bloc`/`GetX` 底层原理与高频生产坑、Monorepo（`Pub workspaces`/`Melos`）、`FakeAsync`/Golden 测试、AOT 产物与混淆符号安全底线 | 解决“状态框架真实踩坑边界，以及多包工程化测试与安全发版底线” |
 
-### 二、客户端核心问题与架构实战（7 篇 · 问题引入、成本拐点与兜底闭环）
+### 二、客户端核心问题与架构实战（8 篇 · 问题引入、成本拐点与兜底闭环）
 
 | 篇 | 核心工程问题 | 核心机制、边界与排障重心 |
 | --- | --- | --- |
@@ -39,6 +41,7 @@
 | [05 启动、大缓存与 Release 包体怎么治理？](05-startup-storage-and-delivery.md) | 冷启动防抢跑不白等、大缓存不撑爆内存磁盘、包体不只开 `R8` | 启动依赖 DAG 与 `_ensureInitialized` 单飞安全网、共享连接池与切号隔离、普通 `Box` vs `LazyBox` 磁盘 LRU 压缩与坏库重建自愈、全链路 `arm64-v8a`/18 MB `.so`/3 MB 重复字体审计、`Fastlane` 并发锁与符号表归档 |
 | [06 端侧监控和线上问题怎么查？](06-client-observability-and-diagnosis.md) | 零散日志怎么串成会话证据？跨页异步归错账与弱网丢包怎么治？ | `EventEnvelope` 四维关联、单调时钟防漂移与后台 Session 切分、六类采集链式共存与 HTTP 流透传、页面实例复用与异步发起冻结归属、主线程观测者效应控制、错误指纹折叠与 `SQLite` 毒丸清理/防自放大自监控 |
 | [07 AI Coding 怎么高还原落地 Flutter 页面？](07-ai-prototype-evidence-and-delivery.md) | 为什么 AI 按设计稿写页面总返工？怎么把还原度与效率稳住？ | 放弃实施蓝图解耦证据与实现、`PBWork` 双界面与作者显式完整性契约、多主题状态指纹复用安全阀、不可变 `Evidence`/`Handoff` 与工作区世代防破坏、`MCP` 五层渐进读、Flutter `Target` 适配、`Consumer Contract` 单一规则源与五维义务防自欺验收 |
+| [08 如何让 AI Agent 操作 Flutter App？](08-agent-runtime-control-and-verification.md) | 官方 MCP 已能点击，为什么还要自研？工具怎样从设备发现走到自动操作、性能分析与故障复验？ | Flutter Driver 与低侵入接管、DTD / DDS / VM Service、语义树与命中测试、双击时序与滑动惯性、Android 窗口与输入、HTTP 和性能采集、Flutter Monitor 关联排障 |
 
 ---
 
@@ -47,4 +50,4 @@
 - **底层原理补齐**：闭包/GC/微任务/`Isolate` 查 `00-1`；三棵树/`RelayoutBoundary`/`RepaintBoundary`/`saveLayer`/手势查 `00-2`；`InheritedWidget`/四大状态框架踩坑/Monorepo/测试与符号安全查 `00-3`。
 - **高频实时与跨端通信**：首屏缓存、回页静默 `HTTP`、多源防倒退与长连接订阅恢复查 `01`；`MethodChannel` vs `Isolate` vs `Dart FFI` 成本选型、双方向 FFI 内存、生物识别通道、H5 Bridge 与 `CMake` 16 KB/ABI 防漂移查 `02`。
 - **渲染、交易与交付治理**：K 线视口绘制与期权链卡顿查 `03`；`FlowSheet` 页面保活、非幂等下单、`ensureVerified` 交易密码与侧滑崩溃查 `04`；冷启动、`LazyBox` 坏库/磁盘治理、包体审计与 `Fastlane` 发布查 `05`。
-- **端侧排障与 AI 工程交付**：会话监控与离线队列排障查 `06`；代码化原型证据、`MCP` 渐进消费与五维强制验收查 `07`。
+- **端侧排障与 AI 工程交付**：会话监控与离线队列排障查 `06`；代码化原型证据、`MCP` 渐进消费与五维强制验收查 `07`；Agent 操作 Flutter 应用、Android 设备适配、性能采集与监控联动查 `08`。
