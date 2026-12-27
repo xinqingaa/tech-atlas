@@ -14,40 +14,40 @@
         "llama-cli",
         "llama-bench"
       ],
-      "notes": "00-7/00-8/01 使用原版固定提交做桌面命令行与纯 C++ 只读拆解；到 03 开启 Android 二开时再配置 branch（如 exp/android-lab）与 patches。"
+      "notes": "00-7/00-8 桌面观测使用原版固定提交。仅在获授权开展二开时配置 branch 与 patches。"
     },
     {
       "name": "gallery",
       "url": "https://github.com/google-ai-edge/gallery.git",
       "enabled": false,
-      "stage": "02",
+      "stage": "按需调研",
       "pinnedCommit": "",
       "branch": "",
       "patches": [],
       "hostBuildTargets": [],
-      "notes": "02 专题启用，仅做只读源码对照；00-1 起可直接手机安装成品 APK 体验。"
+      "notes": "设备适配、模型分发或多模态交互需要参考时，经授权按需启用。"
     },
     {
       "name": "pocketpal-ai",
       "url": "https://github.com/a-ghorbani/pocketpal-ai.git",
       "enabled": false,
-      "stage": "02",
+      "stage": "按需调研",
       "pinnedCommit": "",
       "branch": "",
       "patches": [],
       "hostBuildTargets": [],
-      "notes": "02 专题启用，仅做只读源码对照；00-1 起可直接手机安装成品 App 做 3 分钟真机验真。"
+      "notes": "模型切换、会话恢复或并发调度需要参考时，经授权按需启用。"
     },
     {
       "name": "sherpa-onnx",
       "url": "https://github.com/k2-fsa/sherpa-onnx.git",
       "enabled": false,
-      "stage": "04",
+      "stage": "按需调研",
       "pinnedCommit": "",
       "branch": "",
       "patches": [],
       "hostBuildTargets": [],
-      "notes": "04 端侧语音专题按需启用。"
+      "notes": "需要语音识别或端点检测对照时，经授权按需启用。"
     }
   ]
 }

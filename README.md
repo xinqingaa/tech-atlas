@@ -32,9 +32,9 @@
 
 ## Edge AI · 端侧推理与轻录 SnapNote
 
-沿模型前向计算、内存占用和异构执行理解手机推理。工程实践围绕 `llama.cpp` 与开源项目对照实验展开。轻录 SnapNote V1 聚焦纯离线记录、有据问答与人工确认的行动，端云混合另做独立评测。
+沿模型前向计算、内存占用和异构执行理解手机推理。基础八篇供反复回查，十六篇应用工程专题已规划。以轻录 SnapNote（工作名）为基础完善轻量个人记录与信息处理工具，主引擎沿用 `llama.cpp`。下一步讨论命名、功能与流程。
 
-[学习指南](docs/edge-ai/README.md) · [课程大纲](docs/edge-ai/guide/curriculum.md) · [开源拆解手册](docs/edge-ai/guide/open-source-study.md) · [产品方案](docs/edge-ai/product/product.md) · [原型与评审状态](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md)
+[学习指南](docs/edge-ai/README.md) · [课程大纲](docs/edge-ai/guide/curriculum.md) · [技术调研手册](docs/edge-ai/guide/open-source-study.md) · [当前产品讨论](docs/edge-ai/product/product-exploration.md) · [产品方案](docs/edge-ai/product/product.md) · [原型与评审状态](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md)
 
 ## 仓库目录与职责
 

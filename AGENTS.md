@@ -29,8 +29,8 @@
 
 - **第一阶段 · 原生 Android（海港 Harbor）**：工程（`kotlin-app/`）与原理正文（`docs/android/`）已全部定稿，当前供精读消化。维护时保持 Kotlin、View/XML 为主、Compose 为辅的路线，遵守 [海港约束](docs/android/product/README.md)（编码前核对 `prototype/harbor/`、统一走 `shared/services`、显式作用域、UDF 与 Debug 隔离）。端侧 AI 遇到 JNI、协程取消、Room 或进程恢复等背景时按需回查，不以读完海港为入场条件，也不把 Android 复习、面试训练或职业规划写成端侧 AI 主线。
 - **iOS 方向（彻底冻结）**：[swift-app/](swift-app/README.md) 与 [docs/ios/](docs/ios/README.md) **完全冻结归档，暂不推进、无重启计划**。不要在任何规划、大纲或任务中预留 iOS 排期。
-- **第二阶段 · Android 端侧 AI（当前主线）**：目标是独立设计、评审和交付端侧 AI 应用，能判断模型选型、多模态接入、RAG、受控行动、资源治理和真机性能的取舍。以一个自研产品贯穿实践，主推理引擎沿用 `llama.cpp`。底层教材供长期回查，推理引擎开发、算子实现、第三方源码通读与二开不列为个人必修。产品方向须由学习者决定，已有方案、原型和探索稿均不构成启动编码的授权。
-- **学习节奏**：先核对[当前学习位置](docs/edge-ai/README.md#edge-study-status)。[大纲](docs/edge-ai/guide/curriculum.md)描述知识依赖，教材编写、工程建设和个人学习可按不同顺序推进。从实际问题回查必要前提，允许反复理解。尊重暂停安排，不设学时、周计划、强制打卡或全篇复述门槛。
+- **第二阶段 · Android 端侧 AI（当前主线）**：目标是独立设计、评审和交付端侧 AI 应用，能判断模型选型、多模态接入、RAG、受控行动、资源治理和真机性能的取舍。以轻录（工作名）为基础完善轻量个人记录与信息处理工具，优先服务学习与自用，发布和商业化留作可能。以实际功能贯穿实践，主推理引擎沿用 `llama.cpp`。底层教材供长期回查，推理引擎开发、算子实现、第三方源码通读与二开不列为个人必修。产品方向须由学习者决定，已有方案、原型和探索稿均不构成启动编码的授权。
+- **学习节奏**：先核对[当前学习位置](docs/edge-ai/README.md#edge-study-status)。[大纲](docs/edge-ai/guide/curriculum.md)描述知识依赖，教材编写、工程建设和个人学习可按不同顺序推进。采用螺旋式学习，初读建立认知，遇到实际问题建立联系，做取舍时再深入验证。不同知识点可以处于不同深度。尊重暂停安排，不设学时、周计划、强制打卡或全篇复述门槛。
 
 ---
 
@@ -58,10 +58,10 @@
 | 维护或复盘 Flutter | [Flutter 索引](docs/flutter/README.md) | 正文与案例归 `docs/flutter/`，按索引中的纯 Markdown 约定写作 |
 | 维护 Android 原理 | [Android 索引](docs/android/README.md) · [制图与写作规范](.agents/skills/tech-article-and-svg/SKILL.md) | 正文平铺在 `docs/android/`，配图归 `assets/` |
 | 维护或复盘海港 | [海港协作](docs/android/product/README.md) · [海港架构](docs/android/product/architecture.md) · [海港原型](prototype/harbor/README.md) | 产品上游归 `docs/android/product/`，实操与调试归 `kotlin-app/docs/` |
-| 调整端侧 AI 方向与知识深度 | [学习指南](docs/edge-ai/README.md) · [20 篇大纲](docs/edge-ai/guide/curriculum.md) | 知识依赖与能力边界归大纲，学习位置归指南，工程路线归已选产品的架构文档 |
-| 制作端侧 AI 教材与动画 | [教学方法](docs/edge-ai/guide/pedagogy.md) · [端侧 AI Skill](.agents/skills/edge-ai-learning/SKILL.md) | 正文、SVG 与交互组件统一入 `docs/edge-ai/`（编号 `00-1`–`00-8` / `01`–`12`）；阅读器引擎归 `tools/reader/`，HTML 产物入 `dist/` 不入 Git |
+| 调整端侧 AI 方向与知识深度 | [学习指南](docs/edge-ai/README.md) · [24 篇大纲](docs/edge-ai/guide/curriculum.md) | 知识依赖与能力边界归大纲，学习位置归指南，工程路线归已选产品的架构文档 |
+| 制作端侧 AI 教材与动画 | [教学方法](docs/edge-ai/guide/pedagogy.md) · [端侧 AI Skill](.agents/skills/edge-ai-learning/SKILL.md) | 正文、SVG 与交互组件统一入 `docs/edge-ai/`（编号 `00-1`–`00-8` / `01`–`16`）；阅读器引擎归 `tools/reader/`，HTML 产物入 `dist/` 不入 Git |
 | 技术调研与按需二开 | [调研手册](docs/edge-ai/guide/open-source-study.md) · [工程入口](edge-ai/README.md) | 上游源码本地克隆于 `edge-ai/upstream/`（Git 忽略）；补丁与复现脚本入 `edge-ai/labs/`；评测报告入 `edge-ai/benchmarks/` |
-| 评审或开发轻录（仅适用于该方案） | [产品方案](docs/edge-ai/product/product.md) · [交互设计](docs/edge-ai/product/design.md) · [助手原型](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md) | 编码前先定原型；正式工程入 `edge-ai/assistant-app/` 并同步维护工程内 `docs/` |
+| 讨论、评审或开发自研应用 | [当前产品共识](docs/edge-ai/product/product-exploration.md) · [产品方案](docs/edge-ai/product/product.md) · [交互设计](docs/edge-ai/product/design.md) · [助手原型](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md) | 编码前先定原型；正式工程入 `edge-ai/assistant-app/` 并同步维护工程内 `docs/` |
 | 新增或调整阅读器书架 | [阅读器书架 Skill](.agents/skills/reader-bookshelf/SKILL.md) · [阅读器说明](tools/reader/README.md) | 统一编辑单一注册表 [tools/reader/shelves.mjs](tools/reader/shelves.mjs)，不修改引擎代码与样式，完成后执行 `./read.sh check` 校验 |
 
 ---

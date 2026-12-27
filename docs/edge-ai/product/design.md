@@ -1,5 +1,7 @@
 # 轻录 SnapNote · V1 纯离线交互设计
 
+**原版交互参考。** 名称、首版范围与流程见[当前讨论](product-exploration.md)。以下页面和六项评审条件随新流程复核。
+
 **适用对象**：本文约束第二阶段自研 Android 助手（`edge-ai/assistant-app/`）及前置交互原型（[prototype/edge-ai/](../../../prototype/edge-ai/README.md)）的布局、文案与控件状态。所有规格均为首版建议，待原型评审定版后冻结进入原生编码。[产品方案](product.md) 定义能力边界与异常规则，[架构方案](architecture.md) 规定技术实现责任。教学阅读器服务长文学习，助手服务随手采集、查找、原声/原图回溯与受控动作确认，两者完全独立设计。
 
 ---

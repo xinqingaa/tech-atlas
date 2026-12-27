@@ -1,14 +1,10 @@
-# 轻录 SnapNote V1（原型待评审，原生工程未启动）
+# 自研 Android 应用（工作名轻录 SnapNote，原生工程未启动）
 
-本目录规划用于存放第二阶段自研应用：**纯离线 Android 多模态记录与轻执行助手**（Kotlin + Jetpack Compose，主推理引擎锁定 `llama.cpp`，集成离线语音与视觉能力及移动端轻量检索，内置物理隔离的 Debug 五维压测面板，并预留面向外部桌面 Agent 的标准导出与协作契约）。
+本目录为轻量个人记录与信息处理工具预留。四类输入与待决范围见[产品讨论稿](../../docs/edge-ai/product/product-exploration.md)。沿用 `llama.cpp` 作为主推理引擎，其他组件按功能需要评审。
 
-## 启动编码的前置门槛
+## 编码前核对
 
-在往本目录写入正式应用代码之前，需依次完成：
-
-1. 完成 [开源拆解与二开手册](../../docs/edge-ai/guide/open-source-study.md) 中的核心链路验证（`llama.cpp` JNI 推理与取消、离线语音/视觉对照、移动端检索拐点实测）。
-2. 基于实测约束评审并定版 [产品方案](../../docs/edge-ai/product/product.md)、[交互设计](../../docs/edge-ai/product/design.md) 与 [架构方案](../../docs/edge-ai/product/architecture.md) 中的关键 ADR。
-3. 对照[现有原型](../../prototype/edge-ai/README.md)逐项通过交互设计的 6 项门禁核验。
+按[工作流](../../WORKFLOW.md)确认本次功能的[产品方案](../../docs/edge-ai/product/product.md)、[交互设计](../../docs/edge-ai/product/design.md)、更新后的[原型](../../prototype/edge-ai/README.md)和[架构决策](../../docs/edge-ai/product/architecture.md)。明确数据、资源、取消、失败恢复和验收办法，评审通过并获得编码授权后再实施。只为影响当前决定的未知项安排必要验证。
 
 ## 工程内文档约定（沿用海港高标准）
 

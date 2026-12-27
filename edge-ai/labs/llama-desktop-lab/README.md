@@ -1,6 +1,6 @@
 # `llama-desktop-lab`｜`00-7` 桌面命令行基线与跨机复现实验
 
-本目录沉淀 `00-7`（以及后续 `00-8` / `01`）面向 **`ggml-org/llama.cpp`** 的桌面基线观测记录、零依赖 `.gguf` 检查脚本与复现命令。所有第三方源码（`edge-ai/upstream/`）与模型权重（`edge-ai/models/*.gguf`）均不入 Git；换到新电脑后只需通过仓库根目录一键脚本即可恢复完全一致的环境。
+本目录沉淀 `00-7` 与 `00-8`面向 **`ggml-org/llama.cpp`** 的桌面基线观测记录、零依赖 `.gguf` 检查脚本与复现命令。所有第三方源码（`edge-ai/upstream/`）与模型权重（`edge-ai/models/*.gguf`）均不入 Git；换到新电脑后只需通过仓库根目录一键脚本即可恢复完全一致的环境。
 
 ---
 
@@ -13,7 +13,7 @@
 | **锁定配置位置** | [edge-ai/upstream.lock.json](../../upstream.lock.json) |
 | **测试模型（公开元数据）** | `qwen2.5-0.5b-instruct-q4_k_m.gguf`（`491,400,032 B` / `468.64 MiB`，Apache-2.0，SHA-256 见 [manifest.json](../../models/manifest.json)） |
 | **首次实测环境** | macOS arm64（Apple M4），`AppleClang 21.0.0`，CMake Release 构建 `llama-cli` + `llama-bench` |
-| **是否涉及二开** | **否**（`00-7` / `00-8` / `01` 仅跑原版锁定 Commit 与只读源码拆解；Android 二开与 `.patch` 从 `03` 起沉淀至 `edge-ai/labs/llama-android-lab/`） |
+| **是否涉及二开** | **否**（本基线使用原版锁定 Commit，Android 二开按需另行立项） |
 
 ---
 
