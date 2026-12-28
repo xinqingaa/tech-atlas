@@ -135,4 +135,4 @@ Flutter 正式包由六块构成：**Dart AOT 机器码（`libapp.so` / `App.fra
 ### 前置与延伸阅读
 
 - 前置基础：[00-1 Dart 语言底层语义、内存与异步并发机理](00-1-dart-language-and-concurrency.md) · [00-2 Flutter 引擎架构、三棵树复用与渲染交互底层](00-2-flutter-framework-rendering-ui.md)
-- 关联架构实战：[01 页面实时性怎么保证？](01-realtime-data-cache-and-consistency.md) · [04 页面保活与复杂交易交互怎么做？](04-trading-flow-security-and-popups.md) · [05 启动、大缓存与 Release 包体怎么治理？](05-startup-storage-and-delivery.md)
+- 关联架构实战：[01 高实时性页面的缓存、同步与长连接架构](01-realtime-data-cache-and-consistency.md) · [04 页面保活、多步交易流与统一弹层治理架构](04-trading-flow-security-and-popups.md) · [05 冷启动治理、大型本地存储与 Release 交付架构](05-startup-storage-and-delivery.md)

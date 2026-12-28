@@ -124,4 +124,4 @@ Dart 3 的 `class modifiers`（`interface` / `base` / `final` / `sealed` / `mixi
 ### 前置与延伸阅读
 
 - 下一篇基础底座：[00-2 Flutter 引擎架构、三棵树复用与渲染交互底层](00-2-flutter-framework-rendering-ui.md) · [00-3 Flutter 状态管理底层机制与工程底座](00-3-state-management-and-engineering.md)
-- 关联架构实战：[01 页面实时性怎么保证？](01-realtime-data-cache-and-consistency.md) · [02 长连接和原生层通信怎么做？](02-native-interop-and-compute-scheduling.md)
+- 关联架构实战：[01 高实时性页面的缓存、同步与长连接架构](01-realtime-data-cache-and-consistency.md) · [02 跨端通信、算力卸载与原生动态库工程架构](02-native-interop-and-compute-scheduling.md)

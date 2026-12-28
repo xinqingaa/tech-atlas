@@ -139,4 +139,4 @@ Flutter 单趟线性布局遵循 **“约束向下传递，尺寸向上回报，
 
 - 前置基础：[00-1 Dart 语言底层语义、内存与异步并发机理](00-1-dart-language-and-concurrency.md)
 - 下一篇基础底座：[00-3 Flutter 状态管理底层机制与工程底座](00-3-state-management-and-engineering.md)
-- 关联架构实战：[03 高频图表与长列表怎么防卡顿？](03-high-freq-rendering-and-lists.md) · [04 页面保活与复杂交易交互怎么做？](04-trading-flow-security-and-popups.md)
+- 关联架构实战：[03 高频自绘图表与长列表渲染优化架构](03-high-freq-rendering-and-lists.md) · [04 页面保活、多步交易流与统一弹层治理架构](04-trading-flow-security-and-popups.md)

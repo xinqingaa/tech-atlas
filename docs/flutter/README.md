@@ -14,9 +14,9 @@
 本目录 8 篇架构实战围绕四类工程问题展开。
 
 - **YouFi（金融交易客户端 · 覆盖 `01`–`05`）**：主线可概括为 **“一个底座、四个业务压力场、四类客户端治理”**——以 `HTTP`/`Protobuf`、`Hive` 与两条相反方向 `Dart FFI`（原生长连接 `WebSocket` + 自建 C++ 期权计算库）、`MethodChannel`（定制生物识别与系统能力）、`WebView Bridge`（H5 混合能力）为底座；在**实时行情、K 线图表、期权链长列表、下单交易流**四个压力场里，完成首屏零白屏与多源防倒退、高频自绘与批量算力调度、保活与后台解耦、安全前置校验与返回栈治理、以及启动、缓存、`CMake` 双端原生构建和 Android Release 包体发布闭环。
-- **Flutter Monitor（端侧可观测性方案 · 对应 `06`）**：以统一 `EventEnvelope` 与 `Session`/`Trace`/`Span`/`Breadcrumb` 串起错误、启动、页面实例、HTTP 流与业务动作，重点解决跨页异步归错账、主线程观测者效应、错误风暴折叠与 `SQLite` 离线有界队列防毒丸死锁。
-- **ProtoBridge（AI Coding 原型高还原交付系统 · 对应 `07`）**：以 `PBWork` 双界面（`Workbench` / `Runtime`）为基础，通过显式完整性契约、不可变 `Evidence`/`Handoff`、`MCP` 五层渐进消费、Flutter `Target` 只读适配、`Consumer Contract` 单一规则源与五维义务强制验收，把 AI 写 UI 改造成可审计、可复现的工程流程。
-- **Flutter 应用自动化（对应 `08`）**：结合 Flutter Copilot 和 Flutter Runner 的工程实践，从官方 Dart MCP、应用内扩展与 Android 设备输入的取舍出发，设计一套让 Agent 操作、调试和回归 Flutter 应用的工具，并说明如何与 Flutter Monitor 关联排障。
+- **Flutter Monitor（端侧会话级可观测性 · 对应 `06`）**：以 `flutter_monitor_core` 唯一 `EventEnvelope` 契约与四维关联（`Session`/`Trace`/`Span`/`Breadcrumb`）打通主链路、按需诊断与可选 `Native Bridge`，通过 `Retention` 三级本地降级、页面实例状态机与异步发起冻结堵死错账，配合前置脱敏、`SQLite` 有界离线队列毒丸终结与防永动循环自监控确保弱网与高压下稳定留证。
+- **ProtoBridge（AI Coding 高还原 UI 交付 · 对应 `07`）**：解耦不可变 `Evidence` 与目标工程实现决策，借 `PBWork` 双界面协议隔离、显式完整性契约与声明时钟完成确定性采集，由不可变存储与世代号守住一致性，再通过 `MCP` 闭集渐进消费、Flutter 只读七态适配、唯一 `Consumer Contract` 与五维义务分母建立诚实交付闭环。
+- **Flutter Agent 自动化与运行时调试（对应 `08`）**：复用官方 `Dart MCP`、`DTD`/`DDS` 与 `VM Service`，采用 **Flutter 通用控制层 + 平台适配层**双轨架构——应用内通过自定义 `WidgetsFlutterBinding` 与服务扩展实现跨平台组件定位、指针手势注入、滚动查找、图层截图与 `BuildOwner` 重建跟踪，无插件 Debug 包通过动态求值补齐语义树感知，平台适配层承接原生窗口、设备输入与进程级指标采样，最终闭环日志、HTTP、帧耗时与五层结果验收。
 
 ---
 
@@ -34,14 +34,14 @@
 
 | 篇 | 核心工程问题 | 核心机制、边界与排障重心 |
 | --- | --- | --- |
-| [01 页面实时性怎么保证？](01-realtime-data-cache-and-consistency.md) | 打开秒看、回页不丢空窗、多源不倒退、断网切页不乱 | Cache-First 五态状态机（仅首次无缓存出 `Loading`）、`LazyBox` 探盘防闪与坏缓存自愈、回页必发静默 `HTTP` 与四道防倒退屏障、异常零值包防御、三层长连接与消费者引用计数、TCP 半开假死与高频双轨背压 |
-| [02 长连接和原生层通信怎么做？](02-native-interop-and-compute-scheduling.md) | 为什么不用 `MethodChannel`？`Channel`/`Isolate`/`FFI`/`JSBridge` 怎么选？ | 四段端到端耗时账与 16.6/8.3 ms 帧预算、选型决策矩阵与翻盘条件、长连接 vs 期权计算两条镜像 FFI 所有权与异常不跨 ABI 红线、定制 `youfi/biometric_auth`、H5 双侧注销与逃生门、`CMake` 16 KB 对齐、370 符号假裁剪反例与防静默 ABI 漂移 |
-| [03 高频图表与长列表怎么防卡顿？](03-high-freq-rendering-and-lists.md) | K 线拖动推送和期权链每 10 秒整屏重算为什么掉帧、怎么治？ | K 线原始序列 + 视口索引 + `revision`（缩放锚点、历史前插原子平移、`max==min` 除零保护）、UI/Raster 四招组合优化、期权链可见行裁剪/滚动让路/过期结果丢弃/不等高演进方案、真机 Profile 五步定位法 |
-| [04 页面保活与复杂交易交互怎么做？](04-trading-flow-security-and-popups.md) | 怎么保活表单输入却不保活后台轮询？安全校验与侧滑崩溃怎么收口？ | 全屏 `FlowSheet` 内部栈与保活/显隐/销毁三线硬隔离、下单改单状态模型与预热失败兜底、查询取消 vs 非幂等下单查单收敛、`ensureVerified` 交易密码状态机与并发合并、`YouFiPop` 治理及 `closeAll`/`PopScope` `ConcurrentModificationError` 根治 |
-| [05 启动、大缓存与 Release 包体怎么治理？](05-startup-storage-and-delivery.md) | 冷启动防抢跑不白等、大缓存不撑爆内存磁盘、包体不只开 `R8` | 启动依赖 DAG 与 `_ensureInitialized` 单飞安全网、共享连接池与切号隔离、普通 `Box` vs `LazyBox` 磁盘 LRU 压缩与坏库重建自愈、全链路 `arm64-v8a`/18 MB `.so`/3 MB 重复字体审计、`Fastlane` 并发锁与符号表归档 |
-| [06 端侧监控和线上问题怎么查？](06-client-observability-and-diagnosis.md) | 零散日志怎么串成会话证据？跨页异步归错账与弱网丢包怎么治？ | `EventEnvelope` 四维关联、单调时钟防漂移与后台 Session 切分、六类采集链式共存与 HTTP 流透传、页面实例复用与异步发起冻结归属、主线程观测者效应控制、错误指纹折叠与 `SQLite` 毒丸清理/防自放大自监控 |
-| [07 AI Coding 怎么高还原落地 Flutter 页面？](07-ai-prototype-evidence-and-delivery.md) | 为什么 AI 按设计稿写页面总返工？怎么把还原度与效率稳住？ | 放弃实施蓝图解耦证据与实现、`PBWork` 双界面与作者显式完整性契约、多主题状态指纹复用安全阀、不可变 `Evidence`/`Handoff` 与工作区世代防破坏、`MCP` 五层渐进读、Flutter `Target` 适配、`Consumer Contract` 单一规则源与五维义务防自欺验收 |
-| [08 如何让 AI Agent 操作 Flutter App？](08-agent-runtime-control-and-verification.md) | 官方 MCP 已能点击，为什么还要自研？工具怎样从设备发现走到自动操作、性能分析与故障复验？ | Flutter Driver 与低侵入接管、DTD / DDS / VM Service、语义树与命中测试、双击时序与滑动惯性、Android 窗口与输入、HTTP 和性能采集、Flutter Monitor 关联排障 |
+| [01 高实时性页面的缓存、同步与长连接架构](01-realtime-data-cache-and-consistency.md) | 保障首屏秒开、回页不丢空窗、多源不倒退及弱网断连不乱推 | Cache-First 显式状态机与 `LazyBox` 探盘防闪、回页静默 `HTTP` 与 `sequence` 空洞补拉重放、三层长连接与取消句柄、`connEpoch` 防旧回调误杀、TCP 半开假死、多原因暂停 `Set` 与双轨背压 |
+| [02 跨端通信、算力卸载与原生动态库工程架构](02-native-interop-and-compute-scheduling.md) | 依据底层脾气与帧预算分流 `Channel`/`Isolate`/`FFI`/`WebView Bridge`，守住跨语言内存与 ABI 边界 | `MethodChannel`/`Isolate`/`Dart FFI` 底层脾气与四段耗时账、长驻 Worker `latest-only`、两条镜像 FFI 内存契约与 `NativeCallable.listener`、定制生物识别通道与 H5 逃生门、`CMake` 16 KB 对齐、`-fvisibility=hidden` 符号裁剪与 ABI 握手 |
+| [03 高频自绘图表与长列表渲染优化架构](03-high-freq-rendering-and-lists.md) | 治理 K 线高频拖动推送与期权链周期重算引发的双线程掉帧 | K 线零拷贝视口（缩放锚点公式、前插原子平移、`max==min` 除零兜底）、四层 `RepaintBoundary` + `CustomPainter(repaint:)` 零重建驱动、对象/文本缓存与合批、期权链行级 `ValueNotifier` 与 `Sliver` 变高演进、真机 Profile 五步法 |
+| [04 页面保活、多步交易流与统一弹层治理架构](04-trading-flow-security-and-popups.md) | 实现保活表单输入却不保活后台轮询，收口资金安全校验、统一弹层与侧滑返回栈 | 全屏 `FlowSheet` 手写 `List<Map>` 栈防套娃回退、保活三件套与三条生命线硬隔离、三层订单模型与五态非幂等资金写、`ensureVerified` 并发单飞、`YouFiPop` 及 `closeAll`/`PopScope` 重入崩溃根治 |
+| [05 冷启动治理、大型本地存储与 Release 交付架构](05-startup-storage-and-delivery.md) | 平衡冷启动速度与初始化秩序、治理大缓存磁盘膨胀与坏库自愈、全链路收敛包体与发布 | 冷启动四阶段引擎机理与依赖 `DAG`、`_ensureInitialized` 单飞安全网、共享连接池快照隔离、`Hive` 追加写帧日志/`compact` 压实与坏库删建自愈、`arm64-v8a`/18 MB `.so`/3 MB 重复字体与 `--analyze-size`、`Fastlane` 并发锁与符号表归档 |
+| [06 Flutter 端侧会话级可观测性架构](06-client-observability-and-diagnosis.md) | 串联孤立信号为可回查会话证据，解决跨页错账、观测者效应与弱网队列死锁 | 唯一 `EventEnvelope` 与四维关联、单调时钟与 `Retention` 三级降级、页面实例状态机与异步归属冻结、`tee` 流透传与错误指纹折叠、`SQLite` 毒丸终结与防永动自监控 |
+| [07 AI Coding 高还原 UI 交付与证据架构](07-ai-prototype-evidence-and-delivery.md) | 解耦不可变页面事实与目标实现决策，控制上下文预算并防止模型自评自欺 | `PBWork` 双协议隔离与 `inputVersion`/声明时钟、分层主题包解析与 `stateDigest` 复用、不可变存储与工作区世代号、`MCP` 闭集渐进消费、Flutter 七态只读适配与五维义务分母验收 |
+| [08 Flutter Agent 自动化操作与运行时调试架构](08-agent-runtime-control-and-verification.md) | 让 AI Agent 跨平台感知并操作 Flutter 应用，同步采集运行态证据完成闭环验收 | 官方 `Dart MCP` 与 `Flutter Driver` 边界、自定义 `WidgetsFlutterBinding` 与 `Service Extension`、`ElementTree` 定位、`PointerEvent` 手势与 `Sliver` 滚动查找、`BuildOwner` 重建跟踪、`VM Service` 跨帧语义树求值、Android/iOS 平台适配与五层验收 |
 
 ---
 
@@ -50,4 +50,4 @@
 - **底层原理补齐**：闭包/GC/微任务/`Isolate` 查 `00-1`；三棵树/`RelayoutBoundary`/`RepaintBoundary`/`saveLayer`/手势查 `00-2`；`InheritedWidget`/四大状态框架踩坑/Monorepo/测试与符号安全查 `00-3`。
 - **高频实时与跨端通信**：首屏缓存、回页静默 `HTTP`、多源防倒退与长连接订阅恢复查 `01`；`MethodChannel` vs `Isolate` vs `Dart FFI` 成本选型、双方向 FFI 内存、生物识别通道、H5 Bridge 与 `CMake` 16 KB/ABI 防漂移查 `02`。
 - **渲染、交易与交付治理**：K 线视口绘制与期权链卡顿查 `03`；`FlowSheet` 页面保活、非幂等下单、`ensureVerified` 交易密码与侧滑崩溃查 `04`；冷启动、`LazyBox` 坏库/磁盘治理、包体审计与 `Fastlane` 发布查 `05`。
-- **端侧排障与 AI 工程交付**：会话监控与离线队列排障查 `06`；代码化原型证据、`MCP` 渐进消费与五维强制验收查 `07`；Agent 操作 Flutter 应用、Android 设备适配、性能采集与监控联动查 `08`。
+- **端侧排障与 AI 工程交付**：会话监控与离线队列排障查 `06`；代码化原型证据、`MCP` 渐进消费与五维强制验收查 `07`；Agent 操作 Flutter 应用、平台适配、性能采集与回归验证查 `08`。
