@@ -629,7 +629,7 @@ export function renderHomePage(site) {
 
   return minifyHtml(
     replaceAllTokens(readTemplate('home.html'), {
-      PAGE_TITLE: escapeHtml(HOME_CONFIG.title || 'Native Clients · 我的书架'),
+      PAGE_TITLE: escapeHtml(HOME_CONFIG.title || '工程沉淀与实战'),
       HOME_SUBTITLE: escapeHtml(subtitle),
       SHELF_COUNT: String(shelves.length),
       APP_CSS_HREF: 'assets/app.css',

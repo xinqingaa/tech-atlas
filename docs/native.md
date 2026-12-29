@@ -1,8 +1,8 @@
-# 原生客户端能力域
+# Android 原生能力域
 
-## 原生客户端的九个能力域
+## Android 原生的九个能力域
 
-下面的编号用于定位机制。实际 Android 文章按三篇基础、七篇专题组织，目录与配图以 Android 正文索引为准。
+下面的编号用于定位机制。实际 Android 文章按三篇基础、七篇专题组织，目录与配图以 [Android 正文索引](android/README.md) 为准。
 
 | 编号 | 能力域 | 主要问题 |
 | --- | --- | --- |
@@ -22,14 +22,14 @@
 
 - 类型系统、基础类型、字符串、集合、空安全、控制流与模式匹配。
 - 函数、闭包、类型定义、属性、初始化、协议、泛型、访问控制与错误处理。
-- 值与引用、所有权、对象寿命、ARC／GC 与资源清理。
+- 值与引用、所有权、对象寿命、GC 与资源清理。
 - 同步、异步、阻塞、挂起、并发与并行的区别。
 - 进程、线程、队列、执行器／调度器、主线程与 UI 执行约束。
-- 事件循环、事件源、定时器与平台调度机制；分别核对各平台模型。
+- 事件循环、事件源、定时器与平台调度机制。
 - 任务作用域、结构化并发、取消、错误传播与结果汇合。
 - 共享状态、隔离、同步、数据竞争、可重入性与异步数据流。
 
-iOS 以 Swift 类型与 Optional、ARC、RunLoop、Task、executor、actor 和 Sendable 为重点；Android 侧关注 Kotlin 的类型、空安全、类与函数的编译形态和 Java 互操作边界，ART 的类加载、执行方式与 GC，Looper／Handler、协程与 Flow。不能按术语相近推断调度语义一致。
+Android 侧关注 Kotlin 的类型、空安全、类与函数的编译形态和 Java 互操作边界，ART 的类加载、执行方式与 GC，Looper／Handler、协程与 Flow。不能按术语相近推断调度语义一致。
 
 ### 02｜应用宿主与生命周期
 
@@ -43,7 +43,7 @@ iOS 以 Swift 类型与 Optional、ARC、RunLoop、Task、executor、actor 和 S
 - 状态保存、持久化和恢复各自承担的职责。
 - 后台任务的执行机会、限制与可恢复设计。
 
-iOS 围绕 App、Scene、视图与系统后台调度展开；Android 先从 Zygote、system_server、AMS／ATMS、ActivityThread 与 Binder 理解系统如何驱动组件生命周期，再看 Application、Activity、Fragment、导航目标、ViewModel、配置变化和进程重建。
+Android 先从 Zygote、system_server、AMS／ATMS、ActivityThread 与 Binder 理解系统如何驱动组件生命周期，再看 Application、Activity、Fragment、导航目标、ViewModel、配置变化和进程重建。
 
 本域解释寿命、执行条件与恢复责任，系统能力的接入和调用边界由能力域 06 展开。
 
@@ -59,9 +59,7 @@ iOS 围绕 App、Scene、视图与系统后台调度展开；Android 先从 Zygo
 - 导航、模态界面和覆盖层中的页面关系。
 - 自适应布局、主题、国际化、文字缩放与无障碍。
 
-iOS 解释 SwiftUI 的身份、依赖与更新，以及必要的 UIKit 协作；Android 侧关注 Window、View 体系、Choreographer 与渲染管线以及事件分发，Compose 的组合、状态读取、重组、布局与绘制阶段，以及与 View 的协作。
-
-iOS 能力域 03 保留 SwiftUI 更新、布局、交互、导航、呈现与适配的机制解释；UI 路由与呈现规则由本域解释，跨模块依赖与应用级流程组织在能力域 04 继续；具体实现和运行记录进入 iOS 工程文档。
+Android 侧关注 Window、View 体系、Choreographer 与渲染管线以及事件分发，Compose 的组合、状态读取、重组、布局与绘制阶段，以及与 View 的协作。
 
 本域聚焦 UI 机制和交互关系，跨框架嵌入中的线程、宿主与资源边界由能力域 06 展开。
 
@@ -109,7 +107,7 @@ Android 重点包括网络与实时数据，存储、缓存与离线。
 - 外部 UI、宿主变化、取消与迟到回调。
 - 系统后台调度接入应用架构的方式。
 - WebView 与网页之间的会话、消息和信任边界。
-- SwiftUI/UIKit、Compose/View 的嵌入与生命周期协作。
+- Compose 与 View 的嵌入与生命周期协作。
 - C/C++、Flutter 插件等跨语言接入中的类型、线程、内存与错误契约。
 - 真实系统行为及最终包中能力声明的验证。
 
@@ -126,7 +124,7 @@ Android 重点包括网络与实时数据，存储、缓存与离线。
 - 增量构建、缓存和代码生成，以及输入变化对结果的影响。
 - 编译失败、链接失败、安装失败与运行失败的区分。
 
-iOS 重点解释 Xcode 的 project、target、scheme、configuration 与 Swift Package 的关系；Android 重点解释 Gradle 的 project、module、plugin、task、variant 及工具版本关系，并把完整的产物链放在本域：Kotlin／Java 编译，D8／R8 的脱糖、裁剪、优化与混淆，AAPT2 资源编译，打包与对齐，v1–v4 签名，AAB，以及安装时的 dex2oat 和包体组成。
+Android 重点解释 Gradle 的 project、module、plugin、task、variant 及工具版本关系，并把完整的产物链放在本域：Kotlin／Java 编译，D8／R8 的脱糖、裁剪、优化与混淆，AAPT2 资源编译，打包与对齐，v1–v4 签名，AAB，以及安装时的 dex2oat 和包体组成。
 
 日常运行、日志、断点和构建配置切换按开发需要查阅工具教程，不必等到能力域 07。具体安装步骤、版本选择、命令和当前工程配置放在平台工程文档。本域解释工具链如何工作，能力域 09 解释如何利用工具链建立持续交付保障。
 
@@ -164,6 +162,6 @@ Android 重点包括性能方法、启动与流畅度，内存、ANR、崩溃与
 
 ## 工程文档的使用
 
-工程文档按实际需要增加，不从大纲批量生成目录或空章节。目前保留 [Xcode 基本使用](../swift-app/docs/project-started.md)、[iOS 环境与 Codex 配置](../swift-app/docs/codex-setup.md)、[Android 环境与 Codex 配置](../kotlin-app/docs/codex-setup.md)，Android Studio 基本使用文档由学习者后续补充。
+工程文档按实际需要增加，不从大纲批量生成目录或空章节。目前保留 [Android 环境与 Codex 配置](../kotlin-app/docs/codex-setup.md)，Android Studio 基本使用文档由学习者后续补充。
 
 后续以真实应用连接知识解释、具体实现与验证依据。App README 维护可用入口，产品和接口各自维护规则，正文在具备上下文后按需整理，不要求每次功能开发同时产出全部文档。

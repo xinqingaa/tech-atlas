@@ -14,7 +14,7 @@
  */
 
 export const HOME_CONFIG = {
-  title: 'Native Clients · 我的书架',
+  title: '工程沉淀与实战',
   // Leave empty to auto-generate from SHELVES names.
   subtitle: '',
 };
@@ -27,7 +27,7 @@ export const SHELVES = [
     cover: { bg: '#874824', ink: '#ffdc98', plate: 'blueprint', layers: 3 },
     eyebrow: '上游产品、交互、架构与协作规范（支持离线 Mermaid 矢量渲染）',
     heading: '项目上游规范与架构文档',
-    desc: '汇总第一阶段「海港 · 原生 Android」与第二阶段「端侧 AI」全部上游产品、交互与工程架构文档。可按项目回查原型、接口边界与技术决策。',
+    desc: '汇总「海港 · 原生 Android」与「端侧 AI」全部上游产品、交互与工程架构文档。可按项目回查原型、接口边界与技术决策。',
     source: {
       kind: 'manifest',
       baseFile: 'docs/README.md',
@@ -60,6 +60,38 @@ export const SHELVES = [
             { num: 'E8', slug: 'edge-ai-architecture', file: 'docs/edge-ai/product/architecture.md', desc: '原方案的 ADR、模块依赖、问答时序与取消状态机，待复核。' },
             { num: 'E9', slug: 'edge-ai-prototype', file: 'prototype/edge-ai/README.md', desc: '现有原型与待复核的交互清单。' },
           ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'flutter',
+    name: 'Flutter',
+    homeSummary: 'Dart / 引擎底座到八大架构实战 · 纯 Markdown',
+    cover: { bg: '#0d4f86', ink: '#9fd4ff', plate: 'tree', layers: 4 },
+    eyebrow: '跨端客户端 · 已完整沉淀（直接编译自 docs/flutter/）',
+    heading: 'Flutter 知识体系与架构实战（11 篇 · 纯 Markdown）',
+    desc: '3 篇基础讲解 Dart 运行时、Flutter 渲染交互与状态管理。8 篇架构实战从实时行情、跨语言通信、高频渲染、交易交互、启动包体、端侧监控、AI 原型交付和 Agent 操作应用中剖析工程取舍。',
+    source: {
+      kind: 'readme-dir',
+      dir: 'docs/flutter',
+      readme: 'docs/flutter/README.md',
+      defaultBadge: '已定稿',
+      categories: [
+        {
+          id: 'flutter-foundations',
+          matchPrefix: '00-',
+          title: '一、基础底座',
+          categoryName: '基础底座',
+          subtitle: 'Dart 语言与并发 → 引擎与渲染交互 → 状态管理与工程底座',
+          detailHeadings: ['核心底层机理', '解决什么认知断层'],
+        },
+        {
+          id: 'flutter-scenarios',
+          title: '二、架构实战',
+          categoryName: '架构实战',
+          subtitle: '实时性、跨语言、渲染、交易、交付、监控、AI 原型与 Agent 自动化',
+          detailHeadings: ['核心工程问题', '核心机制、边界与排障重心'],
         },
       ],
     },
@@ -108,33 +140,43 @@ export const SHELVES = [
     },
   },
   {
-    id: 'flutter',
-    name: 'Flutter',
-    homeSummary: 'Dart / 引擎底座到八大架构实战 · 纯 Markdown',
-    cover: { bg: '#0d4f86', ink: '#9fd4ff', plate: 'tree', layers: 4 },
-    eyebrow: '跨端客户端 · 已完整沉淀（直接编译自 docs/flutter/）',
-    heading: 'Flutter 知识体系与架构实战（11 篇 · 纯 Markdown）',
-    desc: '3 篇基础讲解 Dart 运行时、Flutter 渲染交互与状态管理。8 篇架构实战从实时行情、跨语言通信、高频渲染、交易交互、启动包体、端侧监控、AI 原型交付和 Agent 操作应用中剖析工程取舍。',
+    id: 'agent-engineering',
+    name: 'Agent 工程',
+    homeSummary: '大模型运行底座到生产级 Agent Harness · 含 16 张矢量图',
+    cover: { bg: '#3f2d63', ink: '#d6c2ff', plate: 'rings', layers: 4 },
+    eyebrow: 'AI Agent 工程 · 已完整沉淀（直接编译自 docs/agent-engineering/）',
+    heading: 'Agent 工程方法论库（14 篇 · 16 张矢量图）',
+    desc: '5 篇行业通用基础底座 + 9 篇生产级高阶场景架构，围绕多协议切换、长程循环、工具守卫、上下文工程、混合知识记忆、原位安全、能力扩展、垂直 Harness 与量化评测展开。',
     source: {
       kind: 'readme-dir',
-      dir: 'docs/flutter',
-      readme: 'docs/flutter/README.md',
+      dir: 'docs/agent-engineering',
+      readme: 'docs/agent-engineering/README.md',
       defaultBadge: '已定稿',
+      panoramas: [
+        {
+          title: 'Agent 工程方法论全景学习路线图',
+          file: 'docs/agent-engineering/assets/00-agent-engineering-roadmap.svg',
+        },
+        {
+          title: '生产级复杂任务 Agent 核心运行闭环总览',
+          file: 'docs/agent-engineering/assets/01-production-agent-runtime-overview.svg',
+        },
+      ],
       categories: [
         {
-          id: 'flutter-foundations',
+          id: 'agent-foundations',
           matchPrefix: '00-',
           title: '一、基础底座',
           categoryName: '基础底座',
-          subtitle: 'Dart 语言与并发 → 引擎与渲染交互 → 状态管理与工程底座',
-          detailHeadings: ['核心底层机理', '解决什么认知断层'],
+          subtitle: '无状态补全 → Agent 主循环 → RAG 与记忆 → 协议图谱 → 本机执行底座',
+          detailHeadings: ['核心涵盖内容'],
         },
         {
-          id: 'flutter-scenarios',
-          title: '二、架构实战',
-          categoryName: '架构实战',
-          subtitle: '实时性、跨语言、渲染、交易、交付、监控、AI 原型与 Agent 自动化',
-          detailHeadings: ['核心工程问题', '核心机制、边界与排障重心'],
+          id: 'agent-scenarios',
+          title: '二、高阶场景架构',
+          categoryName: '高阶场景架构',
+          subtitle: '核心引擎（01–04）→ 能力纵深（05–07）→ 垂直与验证（08–09）',
+          detailHeadings: ['解决的核心生产架构问题'],
         },
       ],
     },

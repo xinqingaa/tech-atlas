@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="852" viewBox="0 0 1400 852" role="img" aria-labelledby="title desc">
+<title id="title">原位文件操作  /  授权、写入与恢复</title>
+<desc id="desc">界面令牌用于业务请求，宿主密钥用于原生目录授权，短期票据只允许读取指定对象。 受控写入有版本和撤销记录。任意终端脚本只能观测执行前后的变化，无法承诺自动回滚。</desc>
+<defs>
+<marker id="b" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#2260D6"/></marker>
+<marker id="g" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#008772"/></marker>
+<marker id="a" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CF621B"/></marker>
+<marker id="i" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#68E4E2"/></marker>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#CED6DE"/></pattern>
+<linearGradient id="night" x2=".9" y2="1"><stop stop-color="#182D51"/><stop offset="1" stop-color="#08172B"/></linearGradient>
+<marker id="r" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CB3D50"/></marker></defs><g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+
+<rect x="0.75" y="0.75" width="1398.5" height="850.5" rx="18" fill="#F5F7F9" stroke="#CAD7E4" stroke-width="1.3"/>
+<path d="M1 95H1399V787H1Z" fill="url(#dots)"/>
+<path d="M30 50l12 -26h8L38 50Z" fill="#12335B"/>
+<path d="M41 50l12 -26h8L49 50Z" fill="#2260D6"/>
+<path d="M52 50l12 -26h8L60 50Z" fill="#00AB9C"/>
+<text x="91" y="50" font-size="26" font-weight="750" fill="#102342" text-anchor="start">原位文件操作  /  授权、写入与恢复</text>
+<text x="31" y="78" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">界面令牌用于业务请求，宿主密钥用于原生目录授权，短期票据只允许读取指定对象。</text>
+<text x="1369" y="49" font-size="13" font-weight="600" fill="#174BA9" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">LOCAL RUNTIME   /   FILE SAFETY</text>
+<path d="M1 95h1398" stroke="#CAD7E4" fill="none"/>
+<path d="M1 787h1398" stroke="#CAD7E4" fill="none"/>
+<path transform="translate(31 809) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="66" y="824" font-size="15" font-weight="600" fill="#102342" text-anchor="start">受控写入有版本和撤销记录。任意终端脚本只能观测执行前后的变化，无法承诺自动回滚。</text>
+<path d="M48 119h374q18 0 18 18v610q0 18 -18 18h-374q-18 0 -18 -18v-610q0 -18 18 -18Z" fill="url(#night)"/>
+<rect x="50" y="139" width="5" height="18" rx="2" fill="#68E4E2" stroke="none" stroke-width="1.3"/>
+<text x="65" y="154" font-size="16" font-weight="680" fill="#FFFFFF" text-anchor="start">动作放行前   /   顺序不可交换</text>
+<circle cx="66" cy="202.0" r="17" fill="#193957"/>
+<path transform="translate(56 192.0) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 223.0v76.2" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="207.0" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">检查不可关闭的拒绝项</text>
+<text x="98" y="234.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">阻止路径逃逸和受保护资源访问</text>
+<text x="98" y="257.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">拦截高危破坏性命令</text>
+<path d="M97 292.2h322" stroke="#385570" fill="none"/>
+<circle cx="66" cy="320.2" r="17" fill="#193957"/>
+<path transform="translate(56 310.2) scale(1)" d="M3 1h10l5 5v13H3Z M13 1v6h5 M7 10h6 M7 14h5" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 341.2v76.2" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="325.2" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">匹配用户拒绝规则</text>
+<text x="98" y="352.2" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">具体规则优先于通配规则</text>
+<text x="98" y="375.2" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">拒绝后清除临时信任并审计</text>
+<path d="M97 410.4h322" stroke="#385570" fill="none"/>
+<circle cx="66" cy="438.4" r="17" fill="#193957"/>
+<path transform="translate(56 428.4) scale(1)" d="M2 5h6l3 3h8v10H2Z M2 11h17" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 459.4v76.2" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="443.4" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">实查与定级</text>
+<text x="98" y="470.4" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">核对目录物理身份和目标类型</text>
+<text x="98" y="493.4" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">分析命令、管道与重定向</text>
+<path d="M97 528.6h322" stroke="#385570" fill="none"/>
+<circle cx="66" cy="556.6" r="17" fill="#193957"/>
+<path transform="translate(56 546.6) scale(1)" d="M1 5l9-4 9 4-9 4Z M1 10l9 4 9-4 M1 15l9 4 9-4" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 577.6v76.2" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="561.6" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">检查当前运行边界</text>
+<text x="98" y="588.6" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">校验可用菜单、只读与收尾范围</text>
+<text x="98" y="611.6" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">连续写入冲突时停止尝试</text>
+<path d="M97 646.8h322" stroke="#385570" fill="none"/>
+<circle cx="66" cy="674.8" r="17" fill="#193957"/>
+<path transform="translate(56 664.8) scale(1)" d="M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M6 10l3 3 5-6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="98" y="679.8" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">按权限档位审批</text>
+<text x="98" y="706.8" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">严格授权、智能自动或全权限</text>
+<text x="98" y="729.8" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">未授权的外发目标仍需审批</text>
+<rect x="470" y="128" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="485" y="143" font-size="16" font-weight="680" fill="#102342" text-anchor="start">写入路径   /   所有受控变更共用写入口</text>
+<g>
+<rect x="470.0" y="164" width="273.33" height="166" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="486.0" y="179" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(492.0 185) scale(1)" d="M2 5h6l3 3h8v10H2Z M2 11h17" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="529.0" y="201" font-size="16" font-weight="680" fill="#102342" text-anchor="start">限定路径</text>
+<text x="488.0" y="235" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">按句柄逐级打开目录</text>
+<text x="488.0" y="265" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">拒绝跟随软链接</text>
+<text x="488.0" y="295" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">执行前核对设备与节点</text>
+</g>
+<path d="M747.33 247.0h32" stroke="#2260D6" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#b)"/>
+<g>
+<rect x="783.33" y="164" width="273.33" height="166" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="799.33" y="179" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(805.33 185) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="842.33" y="201" font-size="16" font-weight="680" fill="#102342" text-anchor="start">独占写租约</text>
+<text x="801.33" y="235" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">冲突时直接返回</text>
+<text x="801.33" y="265" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">取消不提前释放租约</text>
+<text x="801.33" y="295" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">等实际写入停止后归还</text>
+</g>
+<path d="M1060.66 247.0h32" stroke="#2260D6" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#b)"/>
+<g>
+<rect x="1096.67" y="164" width="273.33" height="166" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1112.67" y="179" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1118.67 185) scale(1)" d="M2 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v11a8 3 0 0 0 16 0V5 M2 10a8 3 0 0 0 16 0" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1155.67" y="201" font-size="16" font-weight="680" fill="#102342" text-anchor="start">变更记录</text>
+<text x="1114.67" y="235" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">写前保存去重内容</text>
+<text x="1114.67" y="265" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">记录前后版本与路径</text>
+<text x="1114.67" y="295" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">关联到本次运行</text>
+</g>
+<rect x="470" y="358" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="485" y="373" font-size="16" font-weight="680" fill="#102342" text-anchor="start">恢复方式   /   按变更类型选择</text>
+<g>
+<rect x="470.0" y="394" width="284.0" height="158" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="486.0" y="409" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(492.0 415) scale(1)" d="M1 8A9 9 0 0 1 18 6l1 2 M19 2v6h-6 M19 12A9 9 0 0 1 2 14l-1-2 M1 18v-6h6" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="529.0" y="431" font-size="16" font-weight="680" fill="#102342" text-anchor="start">按运行撤销</text>
+<text x="488.0" y="465" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">折叠连续改动</text>
+<text x="488.0" y="495" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">遇外部修改断层停止</text>
+<text x="488.0" y="525" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">保留撤销本身的变更</text>
+</g>
+<g>
+<rect x="778.0" y="394" width="284.0" height="158" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="794.0" y="409" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(800.0 415) scale(1)" d="M2 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v11a8 3 0 0 0 16 0V5 M2 10a8 3 0 0 0 16 0" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="837.0" y="431" font-size="16" font-weight="680" fill="#102342" text-anchor="start">存活文件历史</text>
+<text x="796.0" y="465" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">保留近期多版内容</text>
+<text x="796.0" y="495" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">改名或移动后迁移历史</text>
+<text x="796.0" y="525" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">恢复前先保存当前版本</text>
+</g>
+<g>
+<rect x="1086.0" y="394" width="284.0" height="158" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1102.0" y="409" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1108.0 415) scale(1)" d="M2 5h6l3 3h8v10H2Z M2 11h17" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1145.0" y="431" font-size="16" font-weight="680" fill="#102342" text-anchor="start">软删除与回收</text>
+<text x="1104.0" y="465" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">先备份并登记待删意图</text>
+<text x="1104.0" y="495" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">删盘后确认回收记录</text>
+<text x="1104.0" y="525" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">崩溃后按意图重新核对</text>
+</g>
+<rect x="470" y="581" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="485" y="596" font-size="16" font-weight="680" fill="#102342" text-anchor="start">执行环境   /   独立防线</text>
+<g>
+<rect x="470.0" y="617" width="284.0" height="148" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="486.0" y="632" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(492.0 638) scale(1)" d="M7 1h6v6H7Z M1 14h6v5H1Z M13 14h6v5h-6Z M10 7v4 M4 14v-3h12v3" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="529.0" y="654" font-size="16" font-weight="680" fill="#102342" text-anchor="start">出站代理</text>
+<text x="488.0" y="688" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">浏览器经本地代理出站</text>
+<text x="488.0" y="718" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">检查解析地址与实际目标</text>
+<text x="488.0" y="748" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">阻断对内网的越权请求</text>
+</g>
+<g>
+<rect x="778.0" y="617" width="284.0" height="148" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="794.0" y="632" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(800.0 638) scale(1)" d="M2 3h16v14H2Z M2 8h16 M7 8v9" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="837.0" y="654" font-size="16" font-weight="680" fill="#102342" text-anchor="start">网页隔离</text>
+<text x="796.0" y="688" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">静态预览禁止外网</text>
+<text x="796.0" y="718" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">Proxy 桥接受控状态</text>
+<text x="796.0" y="748" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">切页前确认写入结果</text>
+</g>
+<g>
+<rect x="1086.0" y="617" width="284.0" height="148" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1102.0" y="632" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1108.0 638) scale(1)" d="M2 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v11a8 3 0 0 0 16 0V5 M2 10a8 3 0 0 0 16 0" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1145.0" y="654" font-size="16" font-weight="680" fill="#102342" text-anchor="start">进程与备份</text>
+<text x="1104.0" y="688" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">脱离式监管回收进程树</text>
+<text x="1104.0" y="718" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">无活动任务时备份</text>
+<text x="1104.0" y="748" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">VACUUM 清理残页</text>
+</g>
+</g>
+</svg>

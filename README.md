@@ -1,6 +1,6 @@
-# 客户端工程与端侧 AI 技术体系
+# 工程沉淀与实战（tech-atlas）
 
-这里把真实项目中的技术判断、平台原理和可复现实验放在一起。可以从一个问题横向比较三个领域，也可以沿单个领域的索引深入正文、原型与工程。
+这里把真实项目中的技术判断、平台原理、AI 工程方法论和可复现实验放在一起。可以从一个问题横向比较四个领域，也可以沿单个领域的索引深入正文、原型与工程。
 
 ## 技术领域与当前进度
 
@@ -8,9 +8,10 @@
 | --- | --- | --- |
 | [Flutter](docs/flutter/README.md) | 复杂跨端应用如何管理状态、渲染与交付风险？ | 实战经验已整理，供复盘 |
 | [原生 Android](docs/android/README.md) | 平台机制如何影响应用架构、资源寿命和故障恢复？ | 第一阶段海港工程与正文已定稿，供精读 |
+| [Agent 工程](docs/agent-engineering/README.md) | 复杂任务 AI Agent 的循环、工具、上下文、记忆、垂直 Harness 与评测怎么落地？ | 14 篇方法论与 16 张架构图已沉淀，供复盘 |
 | [端侧 AI](docs/edge-ai/README.md) | 模型在手机上怎么算、怎么测、怎么接入应用？ | **第二阶段，当前主线** · [查看学习位置](docs/edge-ai/README.md#edge-study-status) |
 
-三个领域可独立阅读。学习阶段只描述推进顺序。iOS 的[文档](docs/ios/README.md)与[工程](swift-app/README.md)完全冻结，仅供归档查阅。
+四个领域可独立阅读，学习阶段只描述推进顺序。
 
 ## 快速开始
 
@@ -29,6 +30,12 @@
 海港（Harbor）是港股模拟交易与金融社区应用。可以从行情刷新、下单恢复、媒体播放等场景进入工程，再回查系统机制。
 
 [原理与专题](docs/android/README.md) · [原生能力地图](docs/native.md) · [产品与架构](docs/android/product/README.md) · [交互原型](prototype/harbor/README.md) · [读码指南](kotlin-app/docs/code-reading-and-review.md) · [调试手册](kotlin-app/docs/modify-and-debug.md)
+
+## Agent 工程 · 生产级复杂任务 Agent 方法论
+
+从大模型运行底座、主循环、RAG/记忆、协议图谱与本机执行底盘出发，拆透多协议跨模型切换、长程状态机、工具守卫管线、上下文工程与左锁缓存、混合知识与异步记忆、原位文件安全、能力扩展边界、垂直领域 Harness 与量化评测平台。方法论独立沉淀于本仓，不维护外部桌面工程代码。
+
+[方法论总索引](docs/agent-engineering/README.md) · [高频问题速查](docs/agent-engineering/README.md#三按工程与面试高频问题速查)
 
 ## Edge AI · 端侧推理与折角
 

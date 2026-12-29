@@ -1,6 +1,6 @@
 # Codex 手动安装与配置入口
 
-本文组织本项目共用的 Codex 配置，平台工具的具体操作分别见 [iOS 配置](../../swift-app/docs/codex-setup.md)与 [Android 配置](../../kotlin-app/docs/codex-setup.md)。安装和本机配置由学习者手动执行，文中的命令用于操作指导；正文更新不代表这些操作已经执行。
+本文组织本项目共用的 Codex 配置，Android 平台工具的具体操作见 [Android 配置](../../kotlin-app/docs/codex-setup.md)。安装和本机配置由学习者手动执行，文中的命令用于操作指导；正文更新不代表这些操作已经执行。
 
 AI 工具用于资料核验、解释、实现与验证，投入随原生客户端学习需要确定。仓库的 AGENTS 维护长期协作规则，SPEC 维护成果标准，WORKFLOW 维护执行过程；skills 承载按任务使用的指导，MCP 提供外部工具与信息访问，编译和运行仍需要对应的平台工具链。
 
@@ -8,11 +8,10 @@ AI 工具用于资料核验、解释、实现与验证，投入随原生客户�
 
 | 工具 | 何时需要 | 手动配置入口 |
 | --- | --- | --- |
-| Xcode、Swift 与 iOS Simulator | iOS 应用开发、运行与调试 | [iOS 开发环境](../../swift-app/docs/codex-setup.md#安装与选择-xcode) |
 | Android Studio、JDK、SDK 与 Emulator | Android 应用开发、运行与调试 | [Android 开发环境](../../kotlin-app/docs/codex-setup.md#安装-android-studio-与-sdk) |
 | Node.js | 运行共享 mock 服务 | [Node 环境准备](../services/docs/README.md#nodejs-环境准备) |
-| Apple skills、Android skills 插件 | 需要相关原生开发指导时 | 对应平台配置文档 |
-| Xcode MCP、可用的 Android IDE MCP | 希望 Codex 通过运行中的 IDE 查询、构建或测试时 | 对应平台配置文档 |
+| Android skills 插件 | 需要相关原生开发指导时 | 对应平台配置文档 |
+| 可用的 Android IDE MCP | 希望 Codex 通过运行中的 IDE 查询、构建或测试时 | 对应平台配置文档 |
 
 可以只配置当前主题需要的部分。skills 和 IDE MCP 都是辅助能力；平台构建入口也可以通过终端使用。后续工程建立后分别核对工程版本要求和实际操作入口。
 
@@ -58,7 +57,7 @@ curl -fsSL https://chatgpt.com/codex/install.sh | sh
 | 仓库 skills | 仓库中的 `.agents/skills/`；需要团队共用工作流时再增加 |
 | 插件 | 使用插件安装命令管理下载、缓存与启用状态 |
 
-如果设置了 `CODEX_HOME`，先确认终端和桌面应用使用同一配置目录。项目级配置、不同执行主机和 Xcode 内启动的代理可能具有各自作用范围，需要分别核对。
+如果设置了 `CODEX_HOME`，先确认终端和桌面应用使用同一配置目录。项目级配置和不同执行主机可能具有各自作用范围，需要分别核对。
 
 手动编辑用户配置前先保留现有内容或备份，按项合并。各平台文档中的 TOML 是配置片段，不是整个配置文件。用户配置和登录信息保留在本机，仓库保存操作说明。
 

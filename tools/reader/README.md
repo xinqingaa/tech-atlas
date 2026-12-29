@@ -1,4 +1,4 @@
-# Native Clients 多书架统一阅读器（`tools/reader/`）
+# 工程沉淀与实战 · 多书架统一阅读器（`tools/reader/`）
 
 本工具是全仓统一的零依赖 Node.js「MD 加强器」阅读器：Git 中**只保留一份标准 Markdown + 矢量 SVG（及少量轻量交互组件）真相源**，不提交任何重复 HTML 副本；阅读时通过 `./read.sh` 实时渲染或在需要离线归档时导出至已被 `.gitignore` 忽略的 `dist/reader/`。
 
@@ -11,8 +11,9 @@
 | 书架 | 真相源路径 | 数据源模式 | 内容说明 |
 | --- | --- | --- | --- |
 | **项目架构** | `docs/android/product/` + `docs/edge-ai/` + `docs/edge-ai/guide/` + `docs/edge-ai/product/` + 助手原型清单 | `manifest` | 13 篇上游产品、交互与工程架构规范，Mermaid 离线编译为矢量 SVG |
-| **原生 Android** | `docs/android/` | `readme-dir` | 10 篇原理正文（`00-1–00-3` + `01–07`）+ 2 张全景图 + 27 张单篇矢量 SVG |
 | **Flutter** | `docs/flutter/` | `readme-dir` | 11 篇纯 Markdown 正文（`00-1–00-3` 基础底座 + `01–08` 架构实战） |
+| **原生 Android** | `docs/android/` | `readme-dir` | 10 篇原理正文（`00-1–00-3` + `01–07`）+ 2 张全景图 + 27 张单篇矢量 SVG |
+| **Agent 工程** | `docs/agent-engineering/` | `readme-dir` | 14 篇方法论正文（`00-1–00-5` 基础底座 + `01–09` 高阶场景架构）+ 2 张全景图 + 14 张单篇矢量 SVG |
 | **端侧 AI** | `docs/edge-ai/guide/curriculum.md` + `docs/edge-ai/` | `curriculum` | 24 篇大纲地图（`00-1–00-8` + `01–16`）+ 已成篇交互教材（SVG + `widgets/` 动画） |
 
 ## 续读与调试

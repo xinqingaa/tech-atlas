@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="825" viewBox="0 0 1400 825" role="img" aria-labelledby="title desc">
+<title id="title">从模型到 Agent  /  谁决定下一步</title>
+<desc id="desc">先判断路径是否已知。需要根据观察调整动作时，再引入模型决策循环。 运行时由循环与状态引擎、上下文装配器、工具守卫、检索与记忆、持久事件账本共同支撑。</desc>
+<defs>
+<marker id="b" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#2260D6"/></marker>
+<marker id="g" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#008772"/></marker>
+<marker id="a" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CF621B"/></marker>
+<marker id="i" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#68E4E2"/></marker>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#CED6DE"/></pattern>
+<linearGradient id="night" x2=".9" y2="1"><stop stop-color="#182D51"/><stop offset="1" stop-color="#08172B"/></linearGradient>
+<marker id="r" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CB3D50"/></marker></defs><g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+
+<rect x="0.75" y="0.75" width="1398.5" height="823.5" rx="18" fill="#F5F7F9" stroke="#CAD7E4" stroke-width="1.3"/>
+<path d="M1 95H1399V760H1Z" fill="url(#dots)"/>
+<path d="M30 50l12 -26h8L38 50Z" fill="#12335B"/>
+<path d="M41 50l12 -26h8L49 50Z" fill="#2260D6"/>
+<path d="M52 50l12 -26h8L60 50Z" fill="#00AB9C"/>
+<text x="91" y="50" font-size="26" font-weight="750" fill="#102342" text-anchor="start">从模型到 Agent  /  谁决定下一步</text>
+<text x="31" y="78" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">先判断路径是否已知。需要根据观察调整动作时，再引入模型决策循环。</text>
+<text x="1369" y="49" font-size="13" font-weight="600" fill="#174BA9" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">AGENT   /   CONTROL</text>
+<path d="M1 95h1398" stroke="#CAD7E4" fill="none"/>
+<path d="M1 760h1398" stroke="#CAD7E4" fill="none"/>
+<path transform="translate(31 782) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="66" y="797" font-size="15" font-weight="600" fill="#102342" text-anchor="start">运行时由循环与状态引擎、上下文装配器、工具守卫、检索与记忆、持久事件账本共同支撑。</text>
+<path d="M48 119h370q18 0 18 18v584q0 18 -18 18h-370q-18 0 -18 -18v-584q0 -18 18 -18Z" fill="url(#night)"/>
+<rect x="50" y="139" width="5" height="18" rx="2" fill="#68E4E2" stroke="none" stroke-width="1.3"/>
+<text x="65" y="154" font-size="16" font-weight="680" fill="#FFFFFF" text-anchor="start">最小自主循环</text>
+<circle cx="66" cy="202.0" r="17" fill="#193957"/>
+<path transform="translate(56 192.0) scale(1)" d="M3 1h10l5 5v13H3Z M13 1v6h5 M7 10h6 M7 14h5" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 223.0v99.25" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="207.0" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">明确目标与结束条件</text>
+<text x="98" y="234.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">说明交付要求和可用资源</text>
+<text x="98" y="257.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">限定预算与停止条件</text>
+<path d="M97 315.25h318" stroke="#385570" fill="none"/>
+<circle cx="66" cy="343.25" r="17" fill="#193957"/>
+<path transform="translate(56 333.25) scale(1)" d="M8 4L2 10l6 6 M12 4l6 6-6 6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 364.25v99.25" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="348.25" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">声明工具</text>
+<text x="98" y="375.25" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">给出用途与参数约束</text>
+<text x="98" y="398.25" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">模型提出调用，宿主掌握执行权</text>
+<path d="M97 456.5h318" stroke="#385570" fill="none"/>
+<circle cx="66" cy="484.5" r="17" fill="#193957"/>
+<path transform="translate(56 474.5) scale(1)" d="M1 8A9 9 0 0 1 18 6l1 2 M19 2v6h-6 M19 12A9 9 0 0 1 2 14l-1-2 M1 18v-6h6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M66 505.5v99.25" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="98" y="489.5" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">行动与观察  /  ReAct</text>
+<text x="98" y="516.5" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">等待完整响应，校验后执行</text>
+<text x="98" y="539.5" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">调用与回执严格配对</text>
+<text x="98" y="562.5" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">将观察结果带回下一轮</text>
+<path d="M97 597.75h318" stroke="#385570" fill="none"/>
+<circle cx="66" cy="625.75" r="17" fill="#193957"/>
+<path transform="translate(56 615.75) scale(1)" d="M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M6 10l3 3 5-6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="98" y="630.75" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">判断是否继续</text>
+<text x="98" y="657.75" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">未完成时根据证据修订下一步</text>
+<text x="98" y="680.75" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">达到终态或预算边界时收尾</text>
+<rect x="465" y="128" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="480" y="143" font-size="16" font-weight="680" fill="#102342" text-anchor="start">如何组织任务</text>
+<g>
+<rect x="465.0" y="164" width="285.67" height="165" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="481.0" y="179" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(487.0 185) scale(1)" d="M7 1h6v6H7Z M1 14h6v5H1Z M13 14h6v5h-6Z M10 7v4 M4 14v-3h12v3" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="524.0" y="201" font-size="16" font-weight="680" fill="#102342" text-anchor="start">固定工作流</text>
+<text x="483.0" y="235" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">路径可预先列举</text>
+<text x="483.0" y="265" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">程序决定节点与分支</text>
+<text x="483.0" y="295" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">只在局部使用模型</text>
+</g>
+<g>
+<rect x="774.67" y="164" width="285.67" height="165" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="790.67" y="179" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(796.67 185) scale(1)" d="M1 5l9-4 9 4-9 4Z M1 10l9 4 9-4 M1 15l9 4 9-4" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="833.67" y="201" font-size="16" font-weight="680" fill="#102342" text-anchor="start">Plan-and-Execute</text>
+<text x="792.67" y="235" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">先规划，再按步骤执行</text>
+<text x="792.67" y="265" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">新证据可能使计划过期</text>
+<text x="792.67" y="295" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">重规划会增加模型调用</text>
+</g>
+<g>
+<rect x="1084.33" y="164" width="285.67" height="165" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1100.33" y="179" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1106.33 185) scale(1)" d="M1 8A9 9 0 0 1 18 6l1 2 M19 2v6h-6 M19 12A9 9 0 0 1 2 14l-1-2 M1 18v-6h6" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1143.33" y="201" font-size="16" font-weight="680" fill="#102342" text-anchor="start">Reflexion</text>
+<text x="1102.33" y="235" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">用外部反馈检查结果</text>
+<text x="1102.33" y="265" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">提炼失败原因后再尝试</text>
+<text x="1102.33" y="295" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">缺乏证据时自评可能失真</text>
+</g>
+<path d="M483 353h869q18 0 18 18v123q0 18 -18 18h-869q-18 0 -18 -18v-123q0 -18 18 -18Z" fill="url(#night)"/>
+<rect x="487" y="371" width="5" height="18" rx="2" fill="#68E4E2" stroke="none" stroke-width="1.3"/>
+<text x="502" y="386" font-size="16" font-weight="680" fill="#FFFFFF" text-anchor="start">长任务   /   让单循环维护可修订的进度账本</text>
+<text x="491.0" y="427" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">计划</text>
+<text x="491.0" y="455" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">只记录阶段与目标</text>
+<text x="491.0" y="479" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">避免固定每个动作</text>
+<path d="M765.33 409v84" stroke="#3C5871"/>
+<text x="779.33" y="427" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">执行</text>
+<text x="779.33" y="455" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">逐轮跟随最新观察</text>
+<text x="779.33" y="479" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">把进展追加到尾部</text>
+<path d="M1053.67 409v84" stroke="#3C5871"/>
+<text x="1067.67" y="427" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">校验</text>
+<text x="1067.67" y="455" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">用真实产物核对完成条件</text>
+<text x="1067.67" y="479" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">防止模型自行宣布成功</text>
+<rect x="465" y="538" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="480" y="553" font-size="16" font-weight="680" fill="#102342" text-anchor="start">需要隔离上下文、权限或并行探索时，再选择协作拓扑</text>
+<g>
+<rect x="465.0" y="574" width="285.67" height="165" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="481.0" y="589" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(487.0 595) scale(1)" d="M2 8h5v5H2Z M13 2h5v5h-5Z M13 14h5v5h-5Z M7 10h3V4h3 M10 10v6h3" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="524.0" y="611" font-size="16" font-weight="680" fill="#102342" text-anchor="start">主从委派</text>
+<text x="483.0" y="645" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">主控下发范围明确的子任务</text>
+<text x="483.0" y="675" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">子任务使用独立上下文</text>
+<text x="483.0" y="705" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">返回摘要和证据引用</text>
+</g>
+<g>
+<rect x="774.67" y="574" width="285.67" height="165" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="790.67" y="589" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(796.67 595) scale(1)" d="M7 1h6v6H7Z M1 14h6v5H1Z M13 14h6v5h-6Z M10 7v4 M4 14v-3h12v3" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="833.67" y="611" font-size="16" font-weight="680" fill="#102342" text-anchor="start">中心路由</text>
+<text x="792.67" y="645" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">路由器识别请求</text>
+<text x="792.67" y="675" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">分给持有专属工具的角色</text>
+<text x="792.67" y="705" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">中心统一收集结果</text>
+</g>
+<g>
+<rect x="1084.33" y="574" width="285.67" height="165" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1100.33" y="589" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1106.33 595) scale(1)" d="M1 8A9 9 0 0 1 18 6l1 2 M19 2v6h-6 M19 12A9 9 0 0 1 2 14l-1-2 M1 18v-6h6" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1143.33" y="611" font-size="16" font-weight="680" fill="#102342" text-anchor="start">对等交接</text>
+<text x="1102.33" y="645" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">按阶段传递会话历史</text>
+<text x="1102.33" y="675" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">显式转移下一步控制权</text>
+<text x="1102.33" y="705" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">重新核对角色和权限</text>
+</g>
+</g>
+</svg>

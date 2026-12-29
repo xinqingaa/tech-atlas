@@ -2,7 +2,7 @@
 name: reader-bookshelf
 description: >-
   Fast workflow and single-source-of-truth contract for adding, removing, reordering,
-  or configuring bookshelves in the Native Clients unified HTML reader (tools/reader/).
+  or configuring bookshelves in the tech-atlas unified HTML reader (tools/reader/).
   Use whenever adding a new docs/<domain>/ shelf to the bookshelf, changing shelf order,
   cover palette/bookplate, README table mapping, or verifying reader builds.
 ---

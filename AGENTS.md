@@ -21,14 +21,13 @@
 
 ---
 
-## 二、技术领域、学习阶段与冻结边界
+## 二、技术领域与学习阶段
 
 先按用户指定的领域查阅对应索引。学习阶段只决定默认主线，不能用来限制独立复盘。当前主线见[仓库首页](README.md)，篇目和学习断点以各领域 README 为准。
 
 - **Flutter · 跨端客户端架构实战**：[Flutter 索引](docs/flutter/README.md)承接既有项目的技术经验。按需复盘或修订，保留场景约束、方案代价和验证依据。仓库不维护 Flutter 应用，不引入外部私有仓库依赖。
-
+- **Agent 工程 · 生产级复杂任务 Agent 方法论**：[Agent 工程索引](docs/agent-engineering/README.md)承接桌面端复杂任务 Agent 的 14 篇方法论与 16 张架构图。按需复盘或定向修订，保持去业务源码耦合与陈述式架构叙事。仓库不维护外部桌面 Agent 工程代码。
 - **第一阶段 · 原生 Android（海港 Harbor）**：工程（`kotlin-app/`）与原理正文（`docs/android/`）已全部定稿，当前供精读消化。维护时保持 Kotlin、View/XML 为主、Compose 为辅的路线，遵守 [海港约束](docs/android/product/README.md)（编码前核对 `prototype/harbor/`、统一走 `shared/services`、显式作用域、UDF 与 Debug 隔离）。端侧 AI 遇到 JNI、协程取消、Room 或进程恢复等背景时按需回查，不以读完海港为入场条件，也不把 Android 复习、面试训练或职业规划写成端侧 AI 主线。
-- **iOS 方向（彻底冻结）**：[swift-app/](swift-app/README.md) 与 [docs/ios/](docs/ios/README.md) **完全冻结归档，暂不推进、无重启计划**。不要在任何规划、大纲或任务中预留 iOS 排期。
 - **第二阶段 · Android 端侧 AI（当前主线）**：目标是独立设计、评审和交付端侧 AI 应用，能判断模型选型、多模态接入、RAG、受控行动、资源治理和真机性能的取舍。折角（暂定名）在轻录 Demo 基础上完善为轻量个人记录与信息处理工具，优先服务学习与自用，发布和商业化留作可能。以实际功能贯穿实践，主推理引擎沿用 `llama.cpp`。底层教材供长期回查，推理引擎开发、算子实现、第三方源码通读与二开不列为个人必修。产品方向须由学习者决定，已有方案、原型和探索稿均不构成启动编码的授权。
 - **学习节奏**：先核对[当前学习位置](docs/edge-ai/README.md#edge-study-status)。[大纲](docs/edge-ai/guide/curriculum.md)描述知识依赖，教材编写、工程建设和个人学习可按不同顺序推进。采用螺旋式学习，初读建立认知，遇到实际问题建立联系，做取舍时再深入验证。不同知识点可以处于不同深度。尊重暂停安排，不设学时、周计划、强制打卡或全篇复述门槛。
 
@@ -51,11 +50,12 @@
 
 - **领域正文平铺**：各技术领域目录（`docs/<domain>/`）下的知识正文原则上直接**平铺**在领域根目录，减少多余层级。
 - **有真实工程的产品上游归 `product/`**：当某领域在本仓拥有对应的真实工程时（如 `android` 对应 `kotlin-app/`、`edge-ai` 对应 `edge-ai/`），其产品方案、交互设计、工程架构与协作约束等产品上游文档统一平铺在 `docs/<domain>/product/` 目录下（例如 `docs/android/product/` 与 `docs/edge-ai/product/`）。
-- **无独立工程的领域不建 `product/`**：仅沉淀知识体系与实战方法论、本仓不维护独立代码工程的领域（如 `docs/flutter/`），不建 `product/` 子目录，全部文档直接平铺。
+- **无独立工程的领域不建 `product/`**：仅沉淀知识体系与实战方法论、本仓不维护独立代码工程的领域（如 `docs/flutter/`、`docs/agent-engineering/`），不建 `product/` 子目录，全部文档直接平铺。
 
 | 任务类型 | 动工前必读 | 产出与修改归属 |
 | --- | --- | --- |
 | 维护或复盘 Flutter | [Flutter 索引](docs/flutter/README.md) | 正文与案例归 `docs/flutter/`，按索引中的纯 Markdown 约定写作 |
+| 维护或复盘 Agent 工程 | [Agent 工程索引](docs/agent-engineering/README.md) · [制图与写作规范](.agents/skills/tech-article-and-svg/SKILL.md) | 正文平铺在 `docs/agent-engineering/`，配图归 `assets/` |
 | 维护 Android 原理 | [Android 索引](docs/android/README.md) · [制图与写作规范](.agents/skills/tech-article-and-svg/SKILL.md) | 正文平铺在 `docs/android/`，配图归 `assets/` |
 | 维护或复盘海港 | [海港协作](docs/android/product/README.md) · [海港架构](docs/android/product/architecture.md) · [海港原型](prototype/harbor/README.md) | 产品上游归 `docs/android/product/`，实操与调试归 `kotlin-app/docs/` |
 | 调整端侧 AI 方向与知识深度 | [学习指南](docs/edge-ai/README.md) · [24 篇大纲](docs/edge-ai/guide/curriculum.md) | 知识依赖与能力边界归大纲，学习位置归指南，工程路线归已选产品的架构文档 |
@@ -71,7 +71,7 @@
 1. **先定架构与原型，再写业务代码**：跨模块边界、状态与资源所有权、取消与失败回收策略必须在架构文档钉死；页面编码前必须核对对应产品的交互原型（海港对照 `prototype/harbor/`，端侧助手对照 `prototype/edge-ai/`）。
 2. **开源二开必须“源码隔离、补丁入库”**：
    - `edge-ai/upstream/` 下的开源仓库由 `.gitignore` 忽略，各自保留独立 Git 历史，在本地专用二开分支（如 `exp/android-bench`）中植入调试与评测入口。
-   - **严禁将第三方整仓代码、大体积模型权重（`.gguf`/`.onnx`/`.litertlm`/`.pte`/`.tflite`/`.safetensors`）提交进 `native-clients`**。
+   - **严禁将第三方整仓代码、大体积模型权重（`.gguf`/`.onnx`/`.litertlm`/`.pte`/`.tflite`/`.safetensors`）提交进 `tech-atlas`**。
    - 经验证的二开改动必须以固定上游 Commit + 最小 `.patch` 补丁 + 复现命令沉淀至 `edge-ai/labs/`；模型只把公开元数据与校验清单（`manifest.example.json`）入库。
 3. **证据与验证底线**：严格区分理论估算/教学动画、固定版本源码、单元测试与真机实测。性能结论（TTFT、tok/s、PSS、热节流）必须有同条件基线、重复采样与失败样本，绝不以单机结果外推全生态。**绝不可通过放宽测试、跳过失败或静默清理不明文件来制造“通过”假象**。
 4. **隐私、凭据与授权红线**：

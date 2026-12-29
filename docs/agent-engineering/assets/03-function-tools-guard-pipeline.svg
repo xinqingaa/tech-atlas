@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="853" viewBox="0 0 1400 853" role="img" aria-labelledby="title desc">
+<title id="title">工具调用  /  哪些检查必须先于执行</title>
+<desc id="desc">模型看到的工具集合先按运行环境裁剪，再随轮次收窄。即使工具名正确，每次调用仍须经过有序检查。 拒绝时清除临时信任并留下脱敏审计。超大回执最后才裁剪，让交付登记和核验先读取完整结果。</desc>
+<defs>
+<marker id="b" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#2260D6"/></marker>
+<marker id="g" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#008772"/></marker>
+<marker id="a" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CF621B"/></marker>
+<marker id="i" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#68E4E2"/></marker>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#CED6DE"/></pattern>
+<linearGradient id="night" x2=".9" y2="1"><stop stop-color="#182D51"/><stop offset="1" stop-color="#08172B"/></linearGradient>
+<marker id="r" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CB3D50"/></marker></defs><g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+
+<rect x="0.75" y="0.75" width="1398.5" height="851.5" rx="18" fill="#F5F7F9" stroke="#CAD7E4" stroke-width="1.3"/>
+<path d="M1 95H1399V788H1Z" fill="url(#dots)"/>
+<path d="M30 50l12 -26h8L38 50Z" fill="#12335B"/>
+<path d="M41 50l12 -26h8L49 50Z" fill="#2260D6"/>
+<path d="M52 50l12 -26h8L60 50Z" fill="#00AB9C"/>
+<text x="91" y="50" font-size="26" font-weight="750" fill="#102342" text-anchor="start">工具调用  /  哪些检查必须先于执行</text>
+<text x="31" y="78" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">模型看到的工具集合先按运行环境裁剪，再随轮次收窄。即使工具名正确，每次调用仍须经过有序检查。</text>
+<text x="1369" y="49" font-size="13" font-weight="600" fill="#174BA9" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">FUNCTION TOOLS   /   GUARDS</text>
+<path d="M1 95h1398" stroke="#CAD7E4" fill="none"/>
+<path d="M1 788h1398" stroke="#CAD7E4" fill="none"/>
+<path transform="translate(31 810) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="66" y="825" font-size="15" font-weight="600" fill="#102342" text-anchor="start">拒绝时清除临时信任并留下脱敏审计。超大回执最后才裁剪，让交付登记和核验先读取完整结果。</text>
+<g>
+<rect x="30" y="119" width="328" height="206" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="46" y="134" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(52 140) scale(1)" d="M1 5l9-4 9 4-9 4Z M1 10l9 4 9-4 M1 15l9 4 9-4" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="89" y="156" font-size="16" font-weight="680" fill="#102342" text-anchor="start">工具声明</text>
+<text x="48" y="190" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">按空间、组件与开关筛选工具</text>
+<text x="48" y="220" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">再按本轮状态收窄菜单</text>
+<text x="48" y="250" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">动态调整可用参数和枚举值</text>
+<path d="M48 278h292" stroke="#CAD7E4" fill="none"/>
+<text x="48" y="307" font-size="13.5" font-weight="620" fill="#174BA9" text-anchor="start">工具名与所属工具集共同标识能力</text>
+</g>
+<g>
+<rect x="30" y="347" width="328" height="191" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="46" y="362" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(52 368) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="89" y="384" font-size="16" font-weight="680" fill="#102342" text-anchor="start">等待审批</text>
+<text x="48" y="418.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">保存本次完整参数指纹</text>
+<text x="48" y="444.5" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">会话信任只覆盖相同范围</text>
+<text x="48" y="471.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">范围变化时替换旧信任</text>
+<path d="M48 491h292" stroke="#CAD7E4" fill="none"/>
+<text x="48" y="520" font-size="13.5" font-weight="620" fill="#9B4308" text-anchor="start">恢复前再次核对实际目标</text>
+</g>
+<g>
+<rect x="30" y="560" width="328" height="205" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="46" y="575" width="32" height="32" rx="9" fill="#FFECEE" stroke="none" stroke-width="1.3"/>
+<path transform="translate(52 581) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#CB3D50" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="89" y="597" font-size="16" font-weight="680" fill="#102342" text-anchor="start">拒绝与提前返回</text>
+<text x="48" y="631" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">安全拦截后记录脱敏原因</text>
+<text x="48" y="661" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">同条件已通过的核验可复用</text>
+<text x="48" y="691" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">无变化的重复失败停止重跑</text>
+<path d="M48 718h292" stroke="#CAD7E4" fill="none"/>
+<text x="48" y="747" font-size="13.5" font-weight="620" fill="#A02438" text-anchor="start">每个调用必须有对应回执</text>
+</g>
+<path d="M362 206h44" stroke="#2260D6" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M428 119h499q18 0 18 18v610q0 18 -18 18h-499q-18 0 -18 -18v-610q0 -18 18 -18Z" fill="url(#night)"/>
+<rect x="430" y="139" width="5" height="18" rx="2" fill="#68E4E2" stroke="none" stroke-width="1.3"/>
+<text x="445" y="154" font-size="16" font-weight="680" fill="#FFFFFF" text-anchor="start">前置守卫   /   串行判断，顺序固定</text>
+<circle cx="446" cy="202.0" r="17" fill="#193957"/>
+<path transform="translate(436 192.0) scale(1)" d="M3 1h10l5 5v13H3Z M13 1v6h5 M7 10h6 M7 14h5" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M446 223.0v56.5" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="478" y="207.0" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">契约浅校验</text>
+<text x="478" y="234.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">解析 JSON 对象，检查必填字段、类型和枚举</text>
+<path d="M477 272.5h447" stroke="#385570" fill="none"/>
+<circle cx="446" cy="300.5" r="17" fill="#193957"/>
+<path transform="translate(436 290.5) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M446 321.5v56.5" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="478" y="305.5" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">硬拒绝与用户拒绝</text>
+<text x="478" y="332.5" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">硬拒绝优先，再执行用户显式拒绝规则</text>
+<path d="M477 371.0h447" stroke="#385570" fill="none"/>
+<circle cx="446" cy="399.0" r="17" fill="#193957"/>
+<path transform="translate(436 389.0) scale(1)" d="M2 5h6l3 3h8v10H2Z M2 11h17" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M446 420.0v56.5" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="478" y="404.0" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">核实风险</text>
+<text x="478" y="431.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">实查文件或目录类型，静态分析命令与重定向</text>
+<path d="M477 469.5h447" stroke="#385570" fill="none"/>
+<circle cx="446" cy="497.5" r="17" fill="#193957"/>
+<path transform="translate(436 487.5) scale(1)" d="M7 1h6v6H7Z M1 14h6v5H1Z M13 14h6v5h-6Z M10 7v4 M4 14v-3h12v3" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M446 518.5v56.5" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="478" y="502.5" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">运行态限制</text>
+<text x="478" y="529.5" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">依次检查冻结菜单、计划模式、收尾和连续写冲突</text>
+<path d="M477 568.0h447" stroke="#385570" fill="none"/>
+<circle cx="446" cy="596.0" r="17" fill="#193957"/>
+<path transform="translate(436 586.0) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<path d="M446 617.0v56.5" stroke="#68E4E2" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#i)"/>
+<text x="478" y="601.0" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">核对外发目标与审批</text>
+<text x="478" y="628.0" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">确认真实目的地，区分单次授权与会话范围信任</text>
+<path d="M477 666.5h447" stroke="#385570" fill="none"/>
+<circle cx="446" cy="694.5" r="17" fill="#193957"/>
+<path transform="translate(436 684.5) scale(1)" d="M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M6 10l3 3 5-6" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="478" y="699.5" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">核验查重</text>
+<text x="478" y="726.5" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">刷新文件哈希，比较版本和核验条件</text>
+<path d="M949 244h44" stroke="#008772" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M949 428h44" stroke="#008772" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#g)"/>
+<path d="M406 438h-44" stroke="#CF621B" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M406 657h-44" stroke="#CB3D50" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#r)"/>
+<rect x="997" y="126" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="1012" y="141" font-size="16" font-weight="680" fill="#102342" text-anchor="start">放行后的执行方式</text>
+<g>
+<rect x="997" y="162" width="373" height="163" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1013" y="177" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1019 183) scale(1)" d="M7 1h6v6H7Z M1 14h6v5H1Z M13 14h6v5h-6Z M10 7v4 M4 14v-3h12v3" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1056" y="199" font-size="16" font-weight="680" fill="#102342" text-anchor="start">轻量只读操作</text>
+<text x="1015" y="233" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">完成串行检查后才有界并发</text>
+<text x="1015" y="263" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">按原调用顺序回放结果</text>
+<text x="1015" y="293" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">取消时收回全部未结束子任务</text>
+</g>
+<g>
+<rect x="997" y="347" width="373" height="163" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1013" y="362" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1019 368) scale(1)" d="M1 8A9 9 0 0 1 18 6l1 2 M19 2v6h-6 M19 12A9 9 0 0 1 2 14l-1-2 M1 18v-6h6" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1056" y="384" font-size="16" font-weight="680" fill="#102342" text-anchor="start">有副作用的操作</text>
+<text x="1015" y="418" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">有副作用的调用按顺序执行</text>
+<text x="1015" y="448" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">落地前复查目标实际类型</text>
+<text x="1015" y="478" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">结果不明时先查证，禁止自动重放</text>
+</g>
+<g>
+<rect x="997" y="532" width="373" height="233" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1013" y="547" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1019 553) scale(1)" d="M2 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v11a8 3 0 0 0 16 0V5 M2 10a8 3 0 0 0 16 0" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1056" y="569" font-size="16" font-weight="680" fill="#102342" text-anchor="start">串行后处理</text>
+<text x="1015" y="603" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">同步计划，登记交付和核验</text>
+<text x="1015" y="633" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">处理预览通知与工作方式提案</text>
+<text x="1015" y="663" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">超限原文写入临时存储</text>
+<text x="1015" y="693" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">仅把预览和续读位置送回模型</text>
+<path d="M1015 718h337" stroke="#CAD7E4" fill="none"/>
+<text x="1015" y="747" font-size="13.5" font-weight="620" fill="#006452" text-anchor="start">先消费完整结果，最后控制上下文大小</text>
+</g>
+</g>
+</svg>

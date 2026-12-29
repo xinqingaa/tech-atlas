@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+<title id="title">记忆与检索  /  哪些信息值得带进下一轮</title>
+<desc id="desc">记忆保存持续有效的事实与偏好，检索从外部材料寻找证据。两者最终都要争取有限的上下文空间。 注入前检查时效、来源与适用范围。找不到可靠证据时允许返回空结果，保留原文位置便于复核。</desc>
+<defs>
+<marker id="b" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#2260D6"/></marker>
+<marker id="g" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#008772"/></marker>
+<marker id="a" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CF621B"/></marker>
+<marker id="i" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#68E4E2"/></marker>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="#CED6DE"/></pattern>
+<linearGradient id="night" x2=".9" y2="1"><stop stop-color="#182D51"/><stop offset="1" stop-color="#08172B"/></linearGradient>
+<marker id="r" markerWidth="6.5" markerHeight="6.5" refX="6.5" refY="3.25" orient="auto"><path d="M0 0L6.5 3.25L0 6.5Z" fill="#CB3D50"/></marker></defs><g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+
+<rect x="0.75" y="0.75" width="1398.5" height="778.5" rx="18" fill="#F5F7F9" stroke="#CAD7E4" stroke-width="1.3"/>
+<path d="M1 95H1399V715H1Z" fill="url(#dots)"/>
+<path d="M30 50l12 -26h8L38 50Z" fill="#12335B"/>
+<path d="M41 50l12 -26h8L49 50Z" fill="#2260D6"/>
+<path d="M52 50l12 -26h8L60 50Z" fill="#00AB9C"/>
+<text x="91" y="50" font-size="26" font-weight="750" fill="#102342" text-anchor="start">记忆与检索  /  哪些信息值得带进下一轮</text>
+<text x="31" y="78" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">记忆保存持续有效的事实与偏好，检索从外部材料寻找证据。两者最终都要争取有限的上下文空间。</text>
+<text x="1369" y="49" font-size="13" font-weight="600" fill="#174BA9" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">CONTEXT   /   RAG + MEMORY</text>
+<path d="M1 95h1398" stroke="#CAD7E4" fill="none"/>
+<path d="M1 715h1398" stroke="#CAD7E4" fill="none"/>
+<path transform="translate(31 737) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="66" y="752" font-size="15" font-weight="600" fill="#102342" text-anchor="start">注入前检查时效、来源与适用范围。找不到可靠证据时允许返回空结果，保留原文位置便于复核。</text>
+<g>
+<rect x="30.0" y="119" width="430.67" height="170" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="46.0" y="134" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(52.0 140) scale(1)" d="M2 3h16v14H2Z M2 8h16 M7 8v9" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="89.0" y="156" font-size="16" font-weight="680" fill="#102342" text-anchor="start">短期工作记忆</text>
+<text x="48.0" y="190" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">当前目标、最近对话与工具回执</text>
+<text x="48.0" y="220" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">随任务推进持续更新</text>
+<text x="48.0" y="250" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">超出窗口时保留摘要和证据引用</text>
+</g>
+<g>
+<rect x="484.67" y="119" width="430.67" height="170" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="500.67" y="134" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(506.67 140) scale(1)" d="M2 5a8 3 0 1 0 16 0a8 3 0 1 0-16 0v11a8 3 0 0 0 16 0V5 M2 10a8 3 0 0 0 16 0" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="543.6700000000001" y="156" font-size="16" font-weight="680" fill="#102342" text-anchor="start">长期记忆</text>
+<text x="502.67" y="190" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">语义记忆保存相对稳定的事实</text>
+<text x="502.67" y="220" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">情景记忆记录经历与决定</text>
+<text x="502.67" y="250" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">工作方式描述可复用的操作习惯</text>
+</g>
+<g>
+<rect x="939.33" y="119" width="430.67" height="170" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="955.33" y="134" width="32" height="32" rx="9" fill="#FFF1DB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(961.33 140) scale(1)" d="M10 1l9 4v5q0 6-9 10Q1 16 1 10V5Z M6 10l3 3 5-6" stroke="#CF621B" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="998.33" y="156" font-size="16" font-weight="680" fill="#102342" text-anchor="start">写入前先消歧</text>
+<text x="957.33" y="190" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">提取候选并匹配已有条目</text>
+<text x="957.33" y="220" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">重复则合并，冲突时核对来源</text>
+<text x="957.33" y="250" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">允许纠正、撤回和淘汰过期内容</text>
+</g>
+<path d="M48 313h1304q18 0 18 18v95q0 18 -18 18h-1304q-18 0 -18 -18v-95q0 -18 18 -18Z" fill="url(#night)"/>
+<rect x="52" y="331" width="5" height="18" rx="2" fill="#68E4E2" stroke="none" stroke-width="1.3"/>
+<text x="67" y="346" font-size="16" font-weight="680" fill="#FFFFFF" text-anchor="start">进入模型上下文的两条路径</text>
+<text x="56.0" y="387" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">开局常驻   /   稳定前缀</text>
+<text x="56.0" y="415" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">少量高优先级偏好和硬约束随请求携带，严格限制总量。</text>
+<path d="M692.0 369v56" stroke="#3C5871"/>
+<text x="706.0" y="387" font-size="16" font-weight="650" fill="#68E4E2" text-anchor="start">按需召回   /   动态内容</text>
+<text x="706.0" y="415" font-size="14" font-weight="400" fill="#DAE7F5" text-anchor="start">围绕当前问题检索相关记忆或文档，附带证据来源。</text>
+<rect x="30" y="472" width="5" height="18" rx="2" fill="#2260D6" stroke="none" stroke-width="1.3"/>
+<text x="45" y="487" font-size="16" font-weight="680" fill="#102342" text-anchor="start">文档检索   /   两路独立召回后再合并</text>
+<g>
+<rect x="30" y="507" width="260" height="186" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="46" y="522" width="32" height="32" rx="9" fill="#EAF1FF" stroke="none" stroke-width="1.3"/>
+<path transform="translate(52 528) scale(1)" d="M3 1h10l5 5v13H3Z M13 1v6h5 M7 10h6 M7 14h5" stroke="#2260D6" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="89" y="544" font-size="16" font-weight="680" fill="#102342" text-anchor="start">按结构切分</text>
+<text x="48" y="578.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">保留标题、段落和父块位置</text>
+<text x="48" y="602.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">小块用于命中具体细节</text>
+<text x="48" y="626.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">父块保留完整上下文</text>
+<path d="M48 646h224" stroke="#CAD7E4" fill="none"/>
+<text x="48" y="675" font-size="13.5" font-weight="620" fill="#174BA9" text-anchor="start">索引与返回使用不同粒度</text>
+</g>
+<rect x="360" y="507" width="300" height="82" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<text x="379" y="539" font-size="16" font-weight="650" fill="#102342" text-anchor="start">BM25 关键词召回</text>
+<text x="379" y="567" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">倒排索引匹配专名与编号</text>
+<path d="M294 548h62" stroke="#2260D6" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M664 548h62" stroke="#008772" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="360" y="611" width="300" height="82" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<text x="379" y="643" font-size="16" font-weight="650" fill="#102342" text-anchor="start">HNSW 向量召回</text>
+<text x="379" y="671" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">近邻搜索补足同义表达</text>
+<path d="M294 652h62" stroke="#2260D6" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M664 652h62" stroke="#008772" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#g)"/>
+<g>
+<path d="M748 507h247q18 0 18 18v150q0 18 -18 18h-247q-18 0 -18 -18v-150q0 -18 18 -18Z" fill="url(#night)"/>
+<rect x="746" y="522" width="32" height="32" rx="9" fill="#193957" stroke="none" stroke-width="1.3"/>
+<path transform="translate(752 528) scale(1)" d="M1 5l9-4 9 4-9 4Z M1 10l9 4 9-4 M1 15l9 4 9-4" stroke="#68E4E2" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="789" y="544" font-size="16" font-weight="680" fill="#FFFFFF" text-anchor="start">RRF 融合</text>
+<text x="748" y="578.0" font-size="14" font-weight="400" fill="#D6E4F4" text-anchor="start">按各自排名计算倒数贡献</text>
+<text x="748" y="602.0" font-size="14" font-weight="400" fill="#D6E4F4" text-anchor="start">对相同候选累计贡献</text>
+<text x="748" y="626.0" font-size="14" font-weight="400" fill="#D6E4F4" text-anchor="start">截取少量高排名候选</text>
+<path d="M748 646h247" stroke="#385570" fill="none"/>
+<text x="748" y="675" font-size="13.5" font-weight="620" fill="#68E4E2" text-anchor="start">避免直接相加不同尺度的分数</text>
+</g>
+<path d="M1017 600h49" stroke="#008772" stroke-width="1.9" fill="none" stroke-linejoin="round" marker-end="url(#g)"/>
+<g>
+<rect x="1070" y="507" width="300" height="186" rx="13" fill="#FFFFFF" stroke="#CAD7E4" stroke-width="1.3"/>
+<rect x="1086" y="522" width="32" height="32" rx="9" fill="#DCF6EB" stroke="none" stroke-width="1.3"/>
+<path transform="translate(1092 528) scale(1)" d="M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M6 10l3 3 5-6" stroke="#008772" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+<text x="1129" y="544" font-size="16" font-weight="680" fill="#102342" text-anchor="start">交叉重排与返回</text>
+<text x="1088" y="578.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">让问题与候选片段共同编码</text>
+<text x="1088" y="602.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">过滤低相关结果并去重</text>
+<text x="1088" y="626.0" font-size="14" font-weight="400" fill="#374D66" text-anchor="start">扩展到父块，附上来源</text>
+<path d="M1088 646h264" stroke="#CAD7E4" fill="none"/>
+<text x="1088" y="675" font-size="13.5" font-weight="620" fill="#006452" text-anchor="start">把证据交给模型生成回答</text>
+</g>
+</g>
+</svg>
