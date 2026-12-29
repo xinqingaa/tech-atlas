@@ -23,7 +23,7 @@ description: >-
 | `tools/reader/lib/site.mjs` | 通用站点组装器（支持 `readme-dir` / `curriculum` / `manifest` 三种数据源） | **否**（除非新增第四种数据源类型） |
 | `tools/reader/assets/app.css` | 首页网格已按 `data-count` 自适应（1→单列，2/4→2 列，3/5+→3 列）；封面色由 inline CSS 变量注入 | **否** |
 | `tools/reader/home.html` / `serve.mjs` / `build.mjs` | 副标题、启动日志、404 链接与完整性校验均动态遍历 `SHELVES` | **否** |
-| `tools/reader/design.md` / `edge-ai-learning/SKILL.md` | 通用设计规范与端侧 AI 制课规范（已去数量硬编码） | **否** |
+| `tools/reader/design.md` / `tech-writing/SKILL.md` | 通用设计规范与仓级写作规范（均已去书架数量硬编码） | **否** |
 
 ---
 
@@ -104,6 +104,7 @@ description: >-
   - `architecture`：`bg: '#874824'`, `ink: '#ffdc98'`, `plate: 'blueprint'`（棕橙蓝图）
   - `android`：`bg: '#243e65'`, `ink: '#a8d4ff'`, `plate: 'layers'`, `layers: 5`（靛蓝叠层）
   - `flutter`：`bg: '#0d4f86'`, `ink: '#9fd4ff'`, `plate: 'tree'`, `layers: 4`（天蓝组件树）
+  - `agent-engineering`：`bg: '#3f2d63'`, `ink: '#d6c2ff'`, `plate: 'rings'`, `layers: 4`（深紫节点拓扑）
   - `edge-ai`：`bg: '#103f40'`, `ink: '#9ee6cd'`, `plate: 'chip'`, `layers: 3`（深青芯片）
 - 额外内置图案预设（直接填 `cover.plate` 即可，无需改代码）：
   - `'waves'`：同心波纹/信号环（适合网络、音视频、内核/系统）

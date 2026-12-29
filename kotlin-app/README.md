@@ -114,7 +114,7 @@ APK 位于 `app/build/outputs/apk/debug/app-debug.apk`（Debug 应用 ID 为 `de
   - **S9 稳定性看门狗与 S10 `:core:chart-native` C++ JNI**：新增 Debug 专属 `MainThreadMonitor`（`StrictMode` + 50ms 心跳 `>=150ms` 抓取顶部 12 帧）与 `:core:chart-native` C++17 JNI 模块（RAII 释放数组、10,000 根 K 线 Kotlin vs JNI 对照基准、`consumer-rules.pro`）。
   - **全量构建、单测与产物审计**：离线执行 `./gradlew --no-daemon --offline :core:model:test :core:storage:testDebugUnitTest :core:network:testDebugUnitTest :core:chart-native:testDebugUnitTest :feature:trade:testDebugUnitTest :feature:community:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug` 一次通过（**1m 41s `BUILD SUCCESSFUL`**），**49/49 Android JVM 单测全绿**（`:core:model` 15、`:core:storage` 2、`:core:network` 16、`:core:chart-native` 5、`:feature:trade` 3、`:feature:community` 8）；Release APK 二进制审计确认 `feature/devtools`、`MainThreadStallWatchdog`、`installStrictMode`、`FaultsApi`、`FrameMetricsTracker`、`CommunityLab` 均为 **0 残留**。
   - **真机观测**：无线 ADB 小米真机安装最新 `app-debug.apk`，冷启动 `328ms`，设备既有 `v1` 数据库经 `MIGRATION_1_2` 无缝升级，0 崩溃与 0 启动卡顿（临时签名 Release APK 因不同 `applicationId` 在锁屏态触发系统 `INSTALL_FAILED_USER_RESTRICTED`，待亮屏解锁后由用户手动确认安装）。
-  - **知识正文沉淀**：完成 [docs/android/](../docs/android/README.md) 全部 6 篇通用架构与场景专题（共 19 张去业务化矢量 SVG，均经 `xmllint` 与无头浏览器渲染视觉核验）。
+  - **知识正文沉淀**：完成 [docs/android/](../docs/android/README.md) 当期 6 篇通用架构与场景专题（共 19 张去业务化矢量 SVG，均经 `xmllint` 与无头浏览器渲染视觉核验；后续已扩展为 3 篇基础 + 7 篇专题共 29 张 SVG）。
 
 - **2026-12-01（Phase 5，社区 S13/S14）**：
   - Node mock 15 项测试通过。生成的 JPEG 与 H.264/AAC MP4 通过真实 HTTP 读取，视频 Range 实测 206。测试覆盖账号状态、游标、重复写入、区间字节和限速复位。

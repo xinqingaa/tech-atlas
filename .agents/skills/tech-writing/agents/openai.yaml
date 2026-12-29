@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术方法论写作与配图"
+  short_description: "统一规划、撰写与校验各领域基础篇、场景篇正文、SVG 配图及可选交互动画"
+  default_prompt: "使用 $tech-writing 规划、撰写或修订本仓库的技术文章与配图。"

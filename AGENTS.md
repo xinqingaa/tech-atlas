@@ -54,15 +54,16 @@
 
 | 任务类型 | 动工前必读 | 产出与修改归属 |
 | --- | --- | --- |
-| 维护或复盘 Flutter | [Flutter 索引](docs/flutter/README.md) | 正文与案例归 `docs/flutter/`，按索引中的纯 Markdown 约定写作 |
-| 维护或复盘 Agent 工程 | [Agent 工程索引](docs/agent-engineering/README.md) · [制图与写作规范](.agents/skills/tech-article-and-svg/SKILL.md) | 正文平铺在 `docs/agent-engineering/`，配图归 `assets/` |
-| 维护 Android 原理 | [Android 索引](docs/android/README.md) · [制图与写作规范](.agents/skills/tech-article-and-svg/SKILL.md) | 正文平铺在 `docs/android/`，配图归 `assets/` |
+| 维护或复盘 Flutter | [Flutter 索引](docs/flutter/README.md) · [写作规范](.agents/skills/tech-writing/SKILL.md) | 正文与案例归 `docs/flutter/`，遵循领域纯 Markdown 约定与统一方法论叙事 |
+| 维护或复盘 Agent 工程 | [Agent 工程索引](docs/agent-engineering/README.md) · [写作规范](.agents/skills/tech-writing/SKILL.md) | 正文平铺在 `docs/agent-engineering/`，配图归 `assets/` |
+| 维护 Android 原理 | [Android 索引](docs/android/README.md) · [写作规范](.agents/skills/tech-writing/SKILL.md) | 正文平铺在 `docs/android/`，配图归 `assets/` |
 | 维护或复盘海港 | [海港协作](docs/android/product/README.md) · [海港架构](docs/android/product/architecture.md) · [海港原型](prototype/harbor/README.md) | 产品上游归 `docs/android/product/`，实操与调试归 `kotlin-app/docs/` |
 | 调整端侧 AI 方向与知识深度 | [学习指南](docs/edge-ai/README.md) · [24 篇大纲](docs/edge-ai/guide/curriculum.md) | 知识依赖与能力边界归大纲，学习位置归指南，工程路线归已选产品的架构文档 |
-| 制作端侧 AI 教材与动画 | [教学方法](docs/edge-ai/guide/pedagogy.md) · [端侧 AI Skill](.agents/skills/edge-ai-learning/SKILL.md) | 正文、SVG 与交互组件统一入 `docs/edge-ai/`（编号 `00-1`–`00-8` / `01`–`16`）；阅读器引擎归 `tools/reader/`，HTML 产物入 `dist/` 不入 Git |
+| 制作端侧 AI 教材与动画 | [教学方法](docs/edge-ai/guide/pedagogy.md) · [写作规范](.agents/skills/tech-writing/SKILL.md) | 正文、SVG 与可选交互组件统一入 `docs/edge-ai/`（编号 `00-1`–`00-8` / `01`–`16`）；阅读器引擎归 `tools/reader/`，HTML 产物入 `dist/` 不入 Git |
+| 基于项目或参考地址沉淀新专题 | [写作规范](.agents/skills/tech-writing/SKILL.md) · 目标领域 `README.md` | 先核实源码并对齐篇数、主题与具象大纲，再按正文先行、配图后置落入对应 `docs/<domain>/` |
 | 技术调研与按需二开 | [调研手册](docs/edge-ai/guide/open-source-study.md) · [工程入口](edge-ai/README.md) | 上游源码本地克隆于 `edge-ai/upstream/`（Git 忽略）；补丁与复现脚本入 `edge-ai/labs/`；评测报告入 `edge-ai/benchmarks/` |
 | 讨论、评审或开发自研应用 | [折角产品方案](docs/edge-ai/product/product.md) · [调研清单](docs/edge-ai/product/product-exploration.md) · [交互设计](docs/edge-ai/product/design.md) · [助手原型](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md) | 编码前先定原型；正式工程入 `edge-ai/assistant-app/` 并同步维护工程内 `docs/` |
-| 新增或调整阅读器书架 | [阅读器书架 Skill](.agents/skills/reader-bookshelf/SKILL.md) · [阅读器说明](tools/reader/README.md) | 统一编辑单一注册表 [tools/reader/shelves.mjs](tools/reader/shelves.mjs)，不修改引擎代码与样式，完成后执行 `./read.sh check` 校验 |
+| 新增或调整阅读器书架 | [阅读器书架 Skill](.agents/skills/reader-bookshelf/SKILL.md) · [阅读器说明](tools/reader/README.md) | 统一编辑单一注册表 [tools/reader/shelves.mjs](tools/reader/shelves.mjs)，完成后执行 `./read.sh check` 校验 |
 
 ---
 

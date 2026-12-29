@@ -10,10 +10,12 @@
 
 | 任务类型 | 第一步做什么 |
 | --- | --- |
-| **维护 Flutter 正文或复盘案例** | 从 [Flutter 按问题速查](docs/flutter/README.md#按问题速查)找到相关篇目，区分框架机制与项目选择 |
-| **维护 Android 原理** | 从 [Android 索引](docs/android/README.md)定位正文、配图与相关平台机制 |
-| **继续学习端侧 AI** | 先看[学习指南的当前进度](docs/edge-ai/README.md#edge-study-status)，尊重明确记录的暂停安排。恢复后从上次独立完成的步骤或记录的断点接起；无记录时从指定主题或 `00-1` 切入，不强制从头考试；学习者要求跳题时只补齐该题真正需要的前提 |
-| **制作或修订端侧 AI 教材** | 核对 [24 篇大纲](docs/edge-ai/guide/curriculum.md) 目标篇目与相邻衔接，遵循 [教学方法](docs/edge-ai/guide/pedagogy.md) 与 [端侧 AI Skill](.agents/skills/edge-ai-learning/SKILL.md) |
+| **基于项目或参考地址沉淀新专题** | 按 [写作规范](.agents/skills/tech-writing/SKILL.md) Step 1 先核实源码，抽离工程矛盾、判断篇数与主题并输出具象大纲，获确认后再进入正文与配图 |
+| **维护 Flutter 正文或复盘案例** | 从 [Flutter 按问题速查](docs/flutter/README.md#按问题速查)找到相关篇目，区分框架机制与项目选择，遵循 [写作规范](.agents/skills/tech-writing/SKILL.md) |
+| **维护或复盘 Agent 工程** | 从 [Agent 工程索引](docs/agent-engineering/README.md)定位基础或场景专题，按 [写作规范](.agents/skills/tech-writing/SKILL.md)保持去项目耦合与陈述式架构叙事 |
+| **维护 Android 原理** | 从 [Android 索引](docs/android/README.md)定位正文、配图与相关平台机制，遵循 [写作规范](.agents/skills/tech-writing/SKILL.md) |
+| **继续学习端侧 AI** | 先看[学习指南的当前进度](docs/edge-ai/README.md#edge-study-status)，尊重明确记录的暂停安排。恢复后从上次独立完成的步骤或记录的断点接起；无记录时从指定主题或 `00-1` 切入；学习者要求跳题时只补齐该题真正需要的前提 |
+| **制作或修订端侧 AI 教材** | 核对 [24 篇大纲](docs/edge-ai/guide/curriculum.md) 目标篇目与相邻衔接，遵循 [教学方法](docs/edge-ai/guide/pedagogy.md) 与 [写作规范](.agents/skills/tech-writing/SKILL.md) |
 | **端侧技术选型或排障** | AI 按[调研手册](docs/edge-ai/guide/open-source-study.md)界定待决问题与证据缺口，按需查实现。克隆、拉取、下载权重或改动代码前核对授权 |
 | **自研产品讨论或开发** | 先区分候选方向讨论、正式评审和编码。确认产品与本次授权范围后，核对对应产品、交互、原型、架构及与当前功能有关的验证结果 |
 | **复盘或维护海港（Android）** | 直接进入 [海港协作流程](docs/android/product/README.md) 与 [Android 原理索引](docs/android/README.md)，无需联动端侧 AI |
@@ -26,13 +28,16 @@
 2. 篇目变化先更新领域索引。跨领域查询路径变化再改知识地图，仓库定位或入口变化再改首页。工程操作与实测数据写回对应工程。
 3. 检查受影响的链接与锚点，涉及阅读器内容时运行 `./read.sh check`。变更书架注册时按 [AGENTS.md](AGENTS.md) 的书架流程处理。
 
-## 三、Flutter 体系维护与案例复盘
+## 三、通用技术专题与案例沉淀（Flutter / Agent 工程 / 新领域）
 
-从一个可观察问题出发，例如回到行情页后旧数据覆盖新报价。先找出异步返回顺序与状态写入点，再解释项目采用的方案、成本和失效条件。涉及具体案例时标清适用前提，区分已有证据与建议的验证步骤。按[领域写作约定](docs/flutter/README.md)检查术语、正文格式及文末回查链接。
+统一遵循 [写作规范](.agents/skills/tech-writing/SKILL.md) 推进：
+1. **先策划再动笔**：收到项目或参考地址时，先读源码核实机制与坑点，抽离通用工程矛盾，确定篇数、主题边界与具象总—分—总大纲，获确认后再落笔。
+2. **正向因果与陈述叙事**：从业务/研发背景与既有方案的真实坑点出发，引出整体架构分层与核心实现闭环，写清适用前提、代价与失效条件；正文保持平实陈述语气，在核心转折处附「记忆锚点」，参考与源码锚点沉底。
+3. **正文先行、配图后置与校验**：正文定稿后按需绘制矢量 SVG（若领域采用纯 Markdown 约定则按领域 `README.md` 执行），完成后核验链接并运行 `./read.sh check`。
 
 ## 四、Android 原理与海港工程维护
 
-- **平台原理**　核对机制成立的版本与生命周期条件，检查正文、图中时序与文末回查入口是否一致。需要改图时遵循[写作与制图规范](.agents/skills/tech-article-and-svg/SKILL.md)。
+- **平台原理**　核对机制成立的版本与生命周期条件，检查正文、图中时序与文末回查入口是否一致。修订正文与配图遵循 [写作规范](.agents/skills/tech-writing/SKILL.md)。
 - **海港工程**　按[协作流程](docs/android/product/README.md)核对产品、架构和原型。通过[读码指南](kotlin-app/docs/code-reading-and-review.md)定位状态与资源所有者，按[调试手册](kotlin-app/docs/modify-and-debug.md)复现、修改并回归，记录实际验证范围。
 
 ---
@@ -48,7 +53,7 @@
 1. **锚定困惑与边界**：通读 [24 篇大纲](docs/edge-ai/guide/curriculum.md) 目标篇目及相邻篇目，明确读者读完要改变哪一个判断、当前功能需要哪些前提、初读先认识什么、何时值得回来深入。
 2. **正文先行（Text-First）**：先完成可连续读通、满足「口述可闭环」尺度的正文与算例——基础篇（`00-1`–`00-8`）按 6 步备课闭环先立现象与小数字手算，场景篇（`01`–`16`）按动态「总-分-总」写透核心矛盾、云/桌/端架构分野与排障证据链。正文保持沉浸零内联软链，回查与源码锚点沉底。
 3. **视觉与动画后置（Visual-Last）**：正文定稿后再制作静态图解与交互动画，保证数据同源、独立复算、可控可逆与舞台零抖动。
-4. **强制校验与补学闭环**：按 [端侧 AI Skill](.agents/skills/edge-ai-learning/SKILL.md) 完成数值复算、源码/实测核对、离线多视口截图目检与断链检查。学习者反馈卡点时，按 [补学流程](docs/edge-ai/guide/pedagogy.md#理解困难时) 定位最早断点并换条件复验。
+4. **强制校验与补学闭环**：按 [写作规范](.agents/skills/tech-writing/SKILL.md) 完成数值复算、源码/实测核对、SVG 目检、离线多视口检查与 `./read.sh check`。学习者反馈卡点时，按 [补学流程](docs/edge-ai/guide/pedagogy.md#理解困难时) 定位最早断点并换条件复验。
 
 ---
 

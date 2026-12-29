@@ -1,7 +1,7 @@
 # 共享基础
 
-维护两个原生股票 App 共用的接口、数据和开发工具说明。两端使用相同契约与模拟业务规则，各自实现平台状态、网络、存储和 UI。
+维护海港 Android 客户端依赖的本地模拟业务服务、接口契约与开发工具说明。
 
-- [Node mock 服务](services/README.md)：维护原生端共用的业务接口与模拟数据。
-- [Codex 手动安装与配置](docs/codex-setup.md)：共用 CLI、配置范围及两端工具入口。
-- [架构方案](../docs/android/product/architecture.md)：共享范围、职责和数据流建议。
+- [Node mock 服务](services/README.md)：维护海港客户端使用的业务接口、可控故障开关与模拟数据。
+- [Codex 手动安装与配置](docs/codex-setup.md)：共用 CLI、配置范围与工具入口。
+- [架构方案](../docs/android/product/architecture.md)：客户端边界、职责与数据流约定。

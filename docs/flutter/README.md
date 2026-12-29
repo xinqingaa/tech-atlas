@@ -4,7 +4,7 @@
 
 这里通过 YouFi、Flutter Monitor、ProtoBridge 和 Flutter 应用自动化实践复盘跨端客户端的架构选择。基础篇解释 Dart 运行时、Flutter 渲染与状态管理，场景篇追踪这些机制如何影响交易、监控、交付与运行验证。案例背景与判断依据均在本目录，仓库不维护独立 Flutter 应用。
 
-- **写作约定**：全系列采用纯 Markdown 正文，不附围栏代码块，关键 API、类名、协议与技术名词均使用行内代码标注（如 `MethodChannel`、`Dart FFI`、`RepaintBoundary`、`FlowSheet`）；正文零内联跨文档跳转，前置与延伸链接统一沉底。
+- **写作约定**：方法论结构与陈述式叙事统一遵循仓级写作规范 [tech-writing](../../.agents/skills/tech-writing/SKILL.md)；本目录历史篇目采用纯 Markdown 载体，关键 API、类名、协议与技术名词统一使用行内代码标注（如 `MethodChannel`、`Dart FFI`、`RepaintBoundary`、`FlowSheet`），前置与延伸链接统一沉底。
 - **阅读入口**：本目录 11 篇正文由全仓 HTML 阅读器直接编译，运行 `./read.sh` 后进入 **Flutter** 书架即可精读；Git 仍只保留标准 Markdown。
 
 ---
