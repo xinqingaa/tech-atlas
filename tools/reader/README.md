@@ -1,26 +1,26 @@
-# 工程沉淀与实战 · 多书架统一阅读器（`tools/reader/`）
+# tech-atlas · 多书架统一阅读器（`tools/reader/`）
 
 本工具是全仓统一的零依赖 Node.js「MD 加强器」阅读器：Git 中**只保留一份标准 Markdown + 矢量 SVG（及少量轻量交互组件）真相源**，不提交任何重复 HTML 副本；阅读时通过 `./read.sh` 实时渲染或在需要离线归档时导出至已被 `.gitignore` 忽略的 `dist/reader/`。
 
 ## 书架配置（单一真相源）
 
-所有书架统一声明在 [shelves.mjs](shelves.mjs) 中（数组顺序即首页与导航顺序，封面配色、图案预设、数据源模式全部配置驱动）。新增或调整书架请直接按 [reader-bookshelf Skill](../../.agents/skills/reader-bookshelf/SKILL.md) 操作——通常只需在 `shelves.mjs` 追加一条配置并执行 `./read.sh check`，无需改动引擎代码、CSS 或模板。
+所有书架统一声明在 [shelves.mjs](shelves.mjs) 中（数组顺序即首页与导航顺序，封面配色、图案预设、数据源模式全部配置驱动）。新增或调整书架请直接按 [reader-bookshelf Skill](../../.agents/skills/reader-bookshelf/SKILL.md) 操作——通常只需在 `shelves.mjs` 追加或调整配置并执行 `./read.sh check`，无需改动引擎代码、CSS 或模板。
 
 当前已注册书架：
 
 | 书架 | 真相源路径 | 数据源模式 | 内容说明 |
-| --- | --- | --- | --- |
-| **项目架构** | `docs/android/product/` + `docs/edge-ai/` + `docs/edge-ai/guide/` + `docs/edge-ai/product/` + 助手原型清单 | `manifest` | 13 篇上游产品、交互与工程架构规范，Mermaid 离线编译为矢量 SVG |
+| :--- | :--- | :--- | :--- |
+| **项目架构** | `docs/android/product/` + `docs/edge-ai/product/` + `prototype/edge-ai/README.md` | `manifest` | 8 篇海港与轻录上游产品、交互、架构与原型文档，Mermaid 离线编译为矢量 SVG |
 | **Flutter** | `docs/flutter/` | `readme-dir` | 11 篇纯 Markdown 正文（`00-1–00-3` 基础底座 + `01–08` 架构实战） |
 | **原生 Android** | `docs/android/` | `readme-dir` | 10 篇原理正文（`00-1–00-3` + `01–07`）+ 2 张全景图 + 27 张单篇矢量 SVG |
 | **Agent 工程** | `docs/agent-engineering/` | `readme-dir` | 14 篇方法论正文（`00-1–00-5` 基础底座 + `01–09` 高阶场景架构）+ 2 张全景图 + 14 张单篇矢量 SVG |
-| **端侧 AI** | `docs/edge-ai/guide/curriculum.md` + `docs/edge-ai/` | `curriculum` | 24 篇大纲地图（`00-1–00-8` + `01–16`）+ 已成篇交互教材（SVG + `widgets/` 动画） |
+| **端侧 AI** | `docs/edge-ai/guide/curriculum.md` + `docs/edge-ai/` | `curriculum` | 18 篇大纲地图（`00-1–00-8` 已定稿交互教材 + `01–10` 应用场景规划） |
 
 ## 续读与调试
 
-首页展示上次打开的章节，最近六篇可一键清除。偏好与位置只存在浏览器本地。需要可靠的跨页续读时建议用本地服务，部分浏览器会隔离不同 file:// 页的存储。阅读器仅将已导出的文档转为链接，其余仓库引用保留文字和悬浮路径。新增或调整书目统一编辑 [shelves.mjs](shelves.mjs)，样式与控件遵循 [设计规范](design.md)。
+首页展示上次打开的章节，最近六篇可一键清除。偏好与位置只存在浏览器本地。需要可靠的跨页续读时建议用本地服务，部分浏览器会隔离不同 `file://` 页的存储。阅读器仅将已导出的文档转为链接，其余仓库引用保留文字和悬浮路径。新增或调整书目统一编辑 [shelves.mjs](shelves.mjs)，样式与控件遵循 [设计规范](design.md)。
 
-文章定位问题先查 assets/app.js 的 readPosition 与 syncScroll，步进问题查 bindStepper 和文章 widgets.js，主题问题对照 applyWarmth 与 assets/app.css。验证时改字号、开关目录再重载，检查是否回到原段落。用同一图解放大拖动再切图，验证比例复位。
+文章定位问题先查 `assets/app.js` 的 `readPosition` 与 `syncScroll`，步进问题查 `bindStepper` 和文章 `widgets.js`，主题问题对照 `applyWarmth` 与 `assets/app.css`。验证时改字号、开关目录再重载，检查是否回到原段落。用同一图解放大拖动再切图，验证比例复位。
 
 ## 日常命令
 

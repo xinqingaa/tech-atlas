@@ -1,34 +1,47 @@
 # tech-atlas · 客户端架构与 AI 应用工程
 
-这里汇集跨端客户端、Android 原生应用和桌面 Agent 的工程经验，以及把 AI 能力带到手机上的实践。长期目标是提升**跨端客户端架构**与 **AI 应用客户端架构**能力。每个领域都从具体问题出发，记录设计依据、方案代价和验证方法。
+这里汇集跨端客户端、原生 Android、桌面任务 Agent 的生产工程方法论，以及把 AI 能力落到手机端侧的真实实践，长期面向**高级跨端客户端架构**与 **AI 应用客户端架构**沉淀可复查、可迁移的个人知识图谱。
 
-[按问题查阅](docs/README.md) · [当前实践](docs/edge-ai/README.md#edge-study-status) · [交互原型](prototype/README.md) · [本地阅读器](tools/reader/README.md)
+[跨领域知识地图](docs/README.md) · [当前端侧实践](docs/edge-ai/README.md#edge-study-status) · [交互原型](prototype/README.md) · [本地阅读器](tools/reader/README.md) · [协作规范](AGENTS.md)
 
-## 四个相互关联的领域
+## 四个平级知识领域
 
-| 领域 | 重点问题 | 本仓提供的材料 |
-| --- | --- | --- |
-| [Flutter](docs/flutter/README.md) | 跨端应用怎样保持数据一致、交互流畅，又能观察线上问题、验证 AI 交付？ | 实时行情、监控诊断、原型交付、应用自动化等[工程案例](docs/flutter/README.md#项目全景导览) |
-| [原生 Android](docs/android/README.md) | 页面、任务和进程寿命不同，状态和资源由谁负责？ | [平台能力地图](docs/native.md)、原理专题与海港原生工程 |
-| [Agent 工程](docs/agent-engineering/README.md) | 怎样让模型在明确的权限和资料范围内完成任务，并验证实际结果？ | 来自桌面复杂任务 Agent 的编排、工具、上下文、记忆、安全与评测方法 |
-| [端侧 AI](docs/edge-ai/README.md) | 语音、图片和文档怎样在手机上处理，结果能否核对，设备能否承受？ | [基础原理与应用工程大纲](docs/edge-ai/guide/curriculum.md)、折角产品设计与[实验记录](edge-ai/labs/llama-desktop-lab/README.md) |
+| 领域 | 核心架构命题 | 仓内沉淀与当前状态 |
+| :--- | :--- | :--- |
+| **[Flutter](docs/flutter/README.md)** | 跨端应用如何守住数据一致、高频渲染、会话可观测与 AI 交付验证？ | 11 篇自包含方法论（3 基础 + 8 实战），已定稿；不维护外部业务工程 |
+| **[原生 Android](docs/android/README.md)** | 页面、协程与进程寿命不同，状态、媒体与原生算力由谁负责？ | 10 篇原理专题（29 张 SVG）+ [海港 11 模块工程](kotlin-app/README.md)，已闭环 |
+| **[Agent 工程](docs/agent-engineering/README.md)** | 如何让模型在明确权限与资料边界内完成长程任务并量化验证结果？ | 14 篇自包含方法论（16 张 SVG），已定稿；不维护外部桌面工程 |
+| **[端侧 AI](docs/edge-ai/README.md)** | 语音、图片与小模型如何在手机离线运行，结果如何核对，设备能否承受？ | 8 篇基础定稿 + 10 篇应用大纲 + [轻录 SnapNote](docs/edge-ai/product/product.md)，**推进中** |
 
-四个领域可以独立阅读。Flutter 和桌面 Agent 的案例已整理成自包含的技术文章，原始业务工程不在本仓维护。
+四个领域可独立查阅，也可以围绕同一类问题横向对照（例如停止任务后如何防旧结果串入、内存增长时如何释放资源、跨边界调用时句柄与权限归谁，见[跨领域知识地图](docs/README.md)）。
 
-比如用户停止任务后又收到旧结果，可以从 [Flutter 异步任务](docs/flutter/00-1-dart-language-and-concurrency.md)看页面如何接收结果，从 [Android 生命周期](docs/android/02-concurrency-lifecycle-and-process-death.md)看谁拥有任务，再对照 [Agent 停止与收尾](docs/agent-engineering/02-agent-loop-and-state-machine.md)和[端侧任务取消大纲](docs/edge-ai/guide/curriculum.md#engineering)，判断下一次请求何时可以开始。
+## 两个 Android 实战项目
 
-## 两个 Android 实践项目
+**海港 Harbor**（已闭环）通过港股模拟交易与金融社区串起实时行情、弱网恢复、下单幂等、Compose 互操作、短视频预加载、R8 裁剪与 C++ JNI 计算。
 
-**海港 Harbor** 用港股模拟交易与金融社区串起实时行情、下单恢复和媒体播放。原生工程与原理正文已定稿，可沿一条用户操作从交互走到代码和调试。
+[产品与架构](docs/android/product/README.md) · [原型](prototype/harbor/README.md) · [客户端工程](kotlin-app/README.md) · [共享服务](shared/services/README.md) · [读码指南](kotlin-app/docs/code-reading-and-review.md) · [调试手册](kotlin-app/docs/modify-and-debug.md)
 
-[产品与架构](docs/android/product/README.md) · [原型](prototype/harbor/README.md) · [客户端](kotlin-app/README.md) · [共享服务](shared/services/README.md) · [读码](kotlin-app/docs/code-reading-and-review.md) · [调试](kotlin-app/docs/modify-and-debug.md)
+**轻录 SnapNote**（当前实践）是纯离线 Android 多模态记录与轻执行助手。以语音、图片与文字采集为核心，结合精选 Android 原生能力（系统分享单向收件、前台服务保活录音、外部音频/相册导入、系统日历交接与快捷启动），聚焦端侧推理引擎接入、小模型受控提取与真机资源治理。
 
-**折角（暂名）** 是当前的 Android 端侧 AI 实践。围绕个人记录与资料处理，研究怎样把模型能力接入原生应用，让用户能够核对结果、修正错误并在中断后继续。产品评审、原型和原生工程各有独立进度。
+[当前进度](docs/edge-ai/README.md#edge-study-status) · [产品方案](docs/edge-ai/product/product.md) · [交互设计](docs/edge-ai/product/design.md) · [原型状态](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md) · [工程入口](edge-ai/README.md)
 
-[当前进展与待决事项](docs/edge-ai/README.md#edge-study-status) · [产品方案](docs/edge-ai/product/product.md) · [原型状态](prototype/edge-ai/README.md) · [工程入口](edge-ai/README.md)
+## 仓库目录与职责
+
+| 路径 | 职责说明 |
+| :--- | :--- |
+| [docs/](docs/README.md) | 四个领域的平铺知识正文、配图/交互组件，以及有本仓工程领域的 `product/` 上游文档 |
+| [prototype/](prototype/README.md) | 海港（已定稿）与轻录（待按新原生能力微调走查）的单文件 HTML 交互原型 |
+| [kotlin-app/](kotlin-app/README.md) · [shared/](shared/README.md) | 海港 Android 11 模块工程、工程内实操文档与本地 Node 模拟服务 |
+| [edge-ai/](edge-ai/README.md) | 轻录 SnapNote Android 工程预留目录（待初始化） |
+| [tools/reader/](tools/reader/README.md) | 零依赖多书架统一 HTML 阅读器（配置唯一真相源：[shelves.mjs](tools/reader/shelves.mjs)） |
+| [.agents/skills/](.agents/skills/) | 仓级统一协作 Skill（文章写作与配图 `tech-writing`、书架维护 `reader-bookshelf`） |
 
 ## 阅读与协作
 
-在仓库根目录运行 `./read.sh` 启动阅读器，`./read.sh build` 导出离线书架，`./read.sh check` 校验阅读器内容。生成的 `dist/` 不入 Git。
+```sh
+./read.sh        # 启动本地实时阅读器
+./read.sh build  # 导出离线静态书架到 dist/reader/（不入 Git）
+./read.sh check  # 全仓链接、SVG 与阅读器编译校验
+```
 
-[AGENTS.md](AGENTS.md) 约定协作方式与授权边界，[WORKFLOW.md](WORKFLOW.md) 提供任务入口和执行顺序，[SPEC.md](SPEC.md) 规定不同成果的验收依据。
+协作原则、能力基线、任务入口、证据标准与授权边界统一维护在 [AGENTS.md](AGENTS.md)。

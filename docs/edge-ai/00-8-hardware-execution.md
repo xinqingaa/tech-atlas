@@ -181,32 +181,17 @@ for (int i = 0; i < graph->n_nodes; i++) {
 
 > **诚实口径声明**：本篇正文中的 8 核木桶模型与 6 算子切图算例均为**教学构造模型**，用于建立数量级与因果直觉，绝不代表特定芯片实测值。桌面端与手机真机的实际拐点因芯片架构、内存带宽与温控策略不同而异，必须上机实测核对。
 
-### 轨道 A｜当前无 Android 真机时：桌面端即可复现“线程拐点”现象
+### 轨道 A｜桌面端异构核“线程拐点”实测参考
 
-即便手头暂未连接手机，我们在 `edge-ai/labs/llama-desktop-lab/README.md` 已记录过本仓锁定版本 `llama.cpp@3ea58b1` 在 Apple M4（同为性能核 + 能效核异构架构）上跑 `qwen2.5-0.5b-instruct-q4_k_m.gguf`（CPU 模式 `-ngl 0`）的真实冒烟对照：
+即便手头暂未连接手机，在 Apple M4（同为性能核 + 能效核异构架构）上用原版 `llama.cpp@3ea58b1` 跑 `qwen2.5-0.5b-instruct-q4_k_m.gguf`（CPU 模式 `-ngl 0 -p 64 -n 16`）的真实冒烟对照已直观暴露线程拐点：
 - `1` 线程：`pp64 = 401.33 t/s`、`tg16 = 79.90 t/s`
 - `2` 线程：`pp64 = 632.76 t/s`、`tg16 = 120.97 t/s`
 - `4` 线程（吃满 4 颗性能核）：`pp64 = 756.11 t/s`、`tg16 = 159.76 t/s`
 - `8` 线程（拉入 4 颗能效核）：**`pp64` 反从 `756.11` 断崖腰斩至 `381.03 t/s`！**
 
-当你后续需要亲自在电脑端重现这一现象，或按关键词点读本篇对应源码时，无需改任何源码，只需按本仓隔离同步脚本拉起桌面产物后执行 `llama-bench`（单次测试 `-r 3` 取中位数更稳）：
+### 轨道 B｜连接 Android 真机后的 4 步实测计划
 
-```sh
-# 1. 先检查本机构建与测试模型在位状态
-./edge-ai/sync.sh --status
-
-# 2. 若未构建/未下载模型，确认授权后补齐桌面产物与 468 MiB 测试模型
-./edge-ai/sync.sh --build-host --models
-
-# 3. 固定单变量扫描 CPU 线程数（1, 2, 4, 6, 8），观察 pp（Prefill）与 tg（Decode）拐点
-./edge-ai/upstream/llama.cpp/build/bin/llama-bench \
-  -m edge-ai/models/qwen2.5-0.5b-instruct-q4_k_m.gguf \
-  -ngl 0 -p 128 -n 32 -r 3 -t 1,2,4,6,8
-```
-
-### 轨道 B｜后续连接 Android 真机后的 4 步实测计划（零二开，直接照单执行）
-
-等你方便接入 Android 真机时，按以下 4 步完成本篇真机对账（具体五维长跑压测与 CPU vs GPU Vulkan 完整对比将沉淀在后续性能剖析专题与 `edge-ai/benchmarks/`）：
+等你方便接入 Android 真机时，按以下 4 步完成本篇真机对账（完整五维长跑压测与 CPU vs GPU 对照见轻录工程与 [第 09 篇性能剖析大纲](guide/curriculum.md#evaluation)）：
 
 1. **成品 App 3 分钟线程拐点观察（零编译）**：打开手机端 `PocketPal AI`，选定一个 1B–3B `Q4_K_M` 模型，固定同一条约 300 字提示词、`Temperature = 0`，将 `Threads` 依次设为 `2`、`4`、`6`、`8` 各跑 2 轮（每轮间隔 30 秒防叠温），抄下 `TTFT (ms)` 与 `tok/s`，验证你手上这台芯片的性能核甜点落在哪一档。
 2. **5 分钟持续温升对照**：在最优线程数下连续发送 8–10 轮同类长问答，记录首轮与第 5 分钟末的 `tok/s` 变化，并配合 `adb shell dumpsys thermalservice` 核对当前 `ThermalStatus` 等级是否从 `NONE` 跳升至 `MODERATE` / `SEVERE`。
@@ -261,16 +246,15 @@ for (int i = 0; i < graph->n_nodes; i++) {
 - 逻辑与数据：`00-1` 能力光谱与三道物理墙 → `00-2` 分词与矩阵乘法 → `00-3` 注意力与 Transformer 单层 → `00-4` 采样与 Prefill/Decode 双瓶颈 → `00-5` KV-Cache 四本内存账 → `00-6` 分组量化与离群值；
 - 运行与硬件：`00-7` `.gguf`、`mmap` 缺页、C++ 对象所有权与 Tensor 步长 → `00-8` 异构 CPU 大小核、GPU/NPU 图分区回退、工作区活跃区间复用与 `Perfetto` 诊断入门。
 
-接下来，我们正式跨入**第二层「核心工程场景与方法论（`01`–`12`）」**。第一站 `01｜llama.cpp 核心源码拆解` 将带着前 8 篇建立的全部直觉，直接推开 `edge-ai/upstream/llama.cpp` 的源码大门，沿着一条短提示词把 `llama_model`、`llama_context`、`llama_batch`、`llama_decode`、KV 槽位清理与采样释放的真实 C++ 调用链彻底追通。
+接下来，我们正式跨入**第二层「端侧 AI 应用工程专题（`01`–`10`）」**，围绕轻录 SnapNote 的分切片实战，依次打通小模型选型与运行时、Android JNI 推理服务与取消排空、多模型内存防线、模型资产治理、语音/视觉多模态管线、移动混合检索、GBNF 约束执行与真机五维剖析。
 
-- **固定版本源码锚点（本机隔离克隆 `edge-ai/upstream/llama.cpp` · Commit `3ea58b1`）**：
+- **固定版本源码锚点（`ggml-org/llama.cpp` · Commit `3ea58b1`）**：
   - `ggml/include/ggml-cpu.h`（L58, L95, L99）：`ggml_threadpool_new` 线程池创建，以及 `ggml_cpu_has_neon` / `ggml_cpu_has_matmul_int8` 指令集能力检测；
   - `ggml/src/ggml-cpu/ggml-cpu.c`（L529, L591, L2724–L2916, L3450–L3638）：`ggml_barrier` 算子级全局同步栅栏，以及 `cpumask` / `ggml_thread_apply_affinity` 线程核心亲和性设置；
   - `ggml/include/ggml-alloc.h`（L57, L72）与 `ggml/src/ggml-alloc.c`（L785, L1140）：`ggml_gallocr_reserve` / `ggml_gallocr_alloc_graph` 基于张量活跃区间的计算图工作缓冲复用；
   - `ggml/include/ggml-backend.h`（L113, L358, L387–L392）与 `ggml/src/ggml-backend.cpp`（L924, L1535, L2376, L2700–L2737）：`ggml_backend_supports_op` 算子支持判定、`ggml_backend_sched_split_graph` 异构图分区切段、`ggml_backend_tensor_copy_async` 跨后端拷贝与 `ggml_backend_sched_compute_splits` 执行调度；
-  - `ggml/src/ggml-vulkan/ggml-vulkan.cpp`（L18638, L19524）：`ggml_backend_vk_device_supports_op` Vulkan 后端算子支持判定入口；
-  - 桌面端线程拐点实测基线与复现脚本见 [llama-desktop-lab/README.md](../../edge-ai/labs/llama-desktop-lab/README.md)。
-- **延伸回查**：上一篇 `.gguf`、`mmap`、C++ 所有权与 Tensor 步长见 [00-7｜模型文件怎么变成手机里的运行进程？](00-7-file-to-process.md)；Prefill 算力密集与 Decode 带宽密集的分水岭见 [00-4｜回答为什么是一个字一个字蹦出来的？](00-4-sampling-and-generation.md)；量化块与反量化成本见 [00-6｜6GB 的模型是怎么塞进手机的？](00-6-quantization.md)；完整学习路线与后续 Android 二开节奏见 [20 篇知识体系大纲](guide/curriculum.md#foundations) 与 [开源拆解与二开手册](guide/open-source-study.md#schedule)。
+  - `ggml/src/ggml-vulkan/ggml-vulkan.cpp`（L18638, L19524）：`ggml_backend_vk_device_supports_op` Vulkan 后端算子支持判定入口。
+- **延伸回查**：上一篇 `.gguf`、`mmap`、C++ 所有权与 Tensor 步长见 [00-7｜模型文件怎么变成手机里的运行进程？](00-7-file-to-process.md)；Prefill 算力密集与 Decode 带宽密集的分水岭见 [00-4｜回答为什么是一个字一个字蹦出来的？](00-4-sampling-and-generation.md)；量化块与反量化成本见 [00-6｜6GB 的模型是怎么塞进手机的？](00-6-quantization.md)；完整学习路线与场景规划见 [18 篇知识大纲](guide/curriculum.md#foundations)。
 - **权威资料**：
   - [Android Developers · Perfetto 系统跟踪入门（CPU 调度与频率分析）](https://developer.android.com/topic/performance/tracing)
   - [Android Developers · Thermal API 与热节流状态监测（`PowerManager.ThermalStatusListener`）](https://developer.android.com/games/optimize/adpf/thermal)

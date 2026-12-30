@@ -4,7 +4,7 @@
 
 > **范围说明**
 >
-> - 本方案约束第一阶段 Harbor（Kotlin，View/XML 为主、Compose 为辅）。第 1–6 期均为 Harbor 内部里程碑。
+> - 本方案约束海港 Harbor（Kotlin，View/XML 为主、Compose 为辅）。第 1–6 期均为 Harbor 内部里程碑。
 > - 产品与游客态规则见 [产品方案](product.md)，视觉 Token 见 [设计语言](design.md)，HTTP/WS 与故障注入契约见 [接口方案](../../../shared/services/docs/api.md)。
 > - 本文讲**为什么这样设计、边界在哪、代价是什么**；具体怎么读代码、怎么 Review、怎么改功能、怎么调试，统一归属 `kotlin-app/docs/`。
 
@@ -267,7 +267,7 @@ sequenceDiagram
 
 ## 6. 三梯队 · 14 项高阶工程场景与验证矩阵
 
-以下 14 项场景是海港对标**高级客户端开发 / 架构师**的核心验收面（覆盖金融实时一致性 + 社交多媒体显性性能优化），全部要求通过 **Debug 工程实验室 + 共享 mock** 在 App 内可直观体验与量化观测，直接映射到 [九个能力域](../../native.md)：
+以下 14 项场景是海港对标**高级客户端开发 / 架构师**的核心验收面（覆盖金融实时一致性 + 社交多媒体显性性能优化），全部要求通过 **Debug 工程实验室 + 共享 mock** 在 App 内可直观体验与量化观测，对应 [Android 原理与场景专题](../README.md)：
 
 ### 第一梯队：底座骨架（Phase 1–3 必须全部打通）
 
@@ -322,10 +322,3 @@ sequenceDiagram
 - 图文使用 View/XML、RecyclerView 与 Coil，图片解码尺寸由 View 决定，共用有限内存和磁盘缓存。图文和视频仅在社区可见后加载，分页状态由页面 ViewModel 管理。个人互动通过既有会话容器续接、刷新与隔离。
 - 路演使用 ViewPager2、Media3 的 `DefaultPreloadManager` 与页面持有的播放器池。最多两个播放器实例，只有当前页绑定 Surface 并播放。邻页缓存仅保留前后各一页，当前页缓冲不足时优先当前页。离屏停止预取、解绑 Surface 和释放播放器，返回用稳定 ID 和位置恢复。默认 `SurfaceView`，低版本上若滑动出现遮盖异常，使用 Debug 对照验证后再决定设备回退策略。
 - 社区复用现有一级导航顺序。标的点击由宿主导航进入个股详情，公开报价复用行情仓储。`src/debug` 装配测试开关和诊断展示，Release 使用固定生产策略。
-
-## 8. 历史归档的 iOS 共享契约边界（已彻底冻结）
-
-iOS 方向已完全冻结归档，无重启推进计划；以下边界仅作历史架构契约留存。
-
-- **共用**：[产品方案](product.md)、[设计语言](design.md)、[接口与故障契约](../../../shared/services/docs/api.md) 及 `shared/services` 本地服务。
-- **独立**：语言运行时、并发模型（Kotlin Coroutines vs Swift Concurrency）、生命周期宿主、持久化实现与 UI 渲染，不做跨端代码共享，也不机械照搬 Android 类名与分层。

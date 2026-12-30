@@ -337,9 +337,9 @@ Q   4   _K   _M
 
 到这里，基础底座阶段**零克隆、纯原理**的 6 篇主线全部打通：从手机能跑什么 AI、文字变矩阵、注意力读懂上下文、自回归吐字双硬件墙、KV-Cache 内存账本，一路走到今天亲手算清 6 GB 权重是如何靠分组量化、双层超级块和 KV 压缩塞进手机的。
 
-但一个关键落差还悬在空中：刚才我们聊的几千万个量化块、词表和模型配置，到底是怎么严丝合缝地打包进硬盘里一个几 GB 的 **`.gguf`** 文件的？为什么手机 App 点开 2 GB 模型常常不到一秒就“加载完成”？从下一篇开始，我们正式进入基础底座的**运行机制与实操过渡**——**首次克隆 `llama.cpp`（先用电脑命令行，暂不碰 Android NDK）**，亲手剖开真实 `.gguf` 文件头，补齐读推理引擎必需的最小 C++ 内存与 `mmap` / Tensor 步长心智。
+但一个关键落差还悬在空中：刚才我们聊的几千万个量化块、词表和模型配置，到底是怎么严丝合缝地打包进硬盘里一个几 GB 的 **`.gguf`** 文件的？为什么手机 App 点开 2 GB 模型常常不到一秒就“加载完成”？从下一篇开始，我们正式进入基础底座的**运行机制篇**，剖开真实 `.gguf` 文件头，补齐理解端侧推理引擎必需的最小 C++ 内存、`mmap` 与 Tensor 步长心智。
 
-- **延伸回查**：上一篇 KV-Cache 内存公式与四本账见 [00-5｜对话越长越吃内存：KV-Cache 账本](00-5-kv-cache.md)；Prefill 算力墙与 Decode 带宽墙见 [00-4｜回答为什么是一个字一个字蹦出来的？](00-4-sampling-and-generation.md)；完整学习路线与克隆实操节点见 [20 篇知识体系大纲](guide/curriculum.md#foundations) 与 [开源拆解与二开手册](guide/open-source-study.md#schedule)。
+- **延伸回查**：上一篇 KV-Cache 内存公式与四本账见 [00-5｜对话越长越吃内存：KV-Cache 账本](00-5-kv-cache.md)；Prefill 算力墙与 Decode 带宽墙见 [00-4｜回答为什么是一个字一个字蹦出来的？](00-4-sampling-and-generation.md)；完整学习路线与场景规划见 [18 篇知识大纲](guide/curriculum.md#foundations)。
 - **权威资料**：
   - [llama.cpp · Quantization 文档与块格式说明（`tools/quantize`）](https://github.com/ggml-org/llama.cpp/tree/master/tools/quantize)
   - [Dettmers et al. (2022) · LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale（大模型离群值现象经典论文）](https://arxiv.org/abs/2208.07339)
