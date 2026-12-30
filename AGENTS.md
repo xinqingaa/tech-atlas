@@ -11,31 +11,32 @@
 - **Flutter（资深跨端实战 · 已沉淀）**：具备复杂金融与工具客户端实践，熟悉单向数据流、缓存与多源防倒退、长连接背压、`MethodChannel`/`Isolate`/`Dart FFI` 成本拐点、高频自绘与 `Sliver` 列表、会话级可观测性、AI 高还原 UI 交付与 Agent 运行态自动化验证。按需查阅 [Flutter 索引](docs/flutter/README.md)（11 篇）。
 - **原生 Android（系统机制与工程闭环 · 已掌握）**：已完成 ART/Binder/Looper/工具链底座、Kotlin 协程与 Flow、View/Compose 混栈、生命周期与进程重建恢复、Room/DataStore/Keystore 持久化迁移、Media3/Coil 多媒体治理、ANR/R8/Retrace 交付与 C++ JNI 计算，并落地 11 模块海港工程。涉及新系统 API、权限或前台服务语义时核对目标版本文档即可。按需查阅 [Android 索引](docs/android/README.md)（10 篇）与 [海港工程](kotlin-app/README.md)。
 - **Agent 工程（桌面生产级方法论 · 已沉淀）**：已完整沉淀复杂任务 Agent 的核心机制——多协议模型容错与切换、长程状态机与取消收尾、工具顺序守卫管线、前缀锁死缓存与上下文分级压缩、SQLite FTS5 + 向量 + OCR 混合知识与异步记忆、原位文件安全、Skill/MCP/A2A 边界、垂直领域 Harness 分工与三层量化评测。**讨论手机端侧 AI 时不重复讲通用 Agent 入门，直接对比桌面/云端强模型与手机 1B–4B 离线小模型的前提差异**。按需查阅 [Agent 工程索引](docs/agent-engineering/README.md)（14 篇）。
-- **端侧 AI（当前实践主线 · 推理基础已读，工程待落地）**：已通读推理基础 8 篇（Token/注意力/KV-Cache/量化/GGUF/内存映射/异构硬件），建立整体心智模型；尚未在 Android 真机落地端侧推理工程。重点放在**选用与集成成熟推理组件、打通 Android 原生能力、约束 1B–4B 小模型输出、治理手机内存与热节流、用真机数据验收体验**；不以算法/算子研发或第三方推理引擎源码二开为目标。遇到底层数学或 C++ 细节时，先用小例子说明数字含义再引入符号。按需查阅 [端侧 AI 指南](docs/edge-ai/README.md) 与 [18 篇大纲](docs/edge-ai/guide/curriculum.md)。
+- **端侧 AI（当前实践主线 · 推理基础已读，工程待落地）**：已通读推理基础 8 篇（Token/注意力/KV-Cache/量化/GGUF/内存映射/异构硬件），建立整体心智模型；尚未在 Android 真机落地端侧推理工程。重点放在**选用与集成成熟推理组件、打通 Android 原生能力、约束 1B–4B 小模型输出、治理手机内存与热节流、用真机数据验收体验**；不以算法/算子研发或第三方推理引擎源码二开为目标。遇到底层数学或 C++ 细节时，先用小例子说明数字含义再引入符号。按需查阅 [端侧 AI 指南](docs/edge-ai/README.md)。
 
 ---
 
 ## 二、目录纪律与文档归属（单一真相源）
 
-每项事实只在一个位置维护，其他入口链接过去，禁止维护平行多套规范。外层上游文档（规范、大纲、产品、交互、架构、通用原理）与工程内文档（怎么跑、怎么读码、怎么改、怎么调、实测记录）严格分离：
+每项事实只维护一处，入口只负责导航。对现有与新增项目统一执行以下归属规则。
 
-- **知识正文平铺**：各领域的编号正文（`00-x` 基础、`01+` 场景）直接平铺在 `docs/<domain>/` 根目录；配图与可选交互组件按需归 `assets/` 与 `widgets/`，领域级路线大纲归 `guide/`。
-- **`product/` 按是否有本仓工程决定**：当某领域在本仓拥有对应的真实代码工程时（`android` 对应 `kotlin-app/`、`edge-ai` 对应 `edge-ai/`），其产品方案、交互设计与工程架构统一放在 `docs/<domain>/product/`；仅沉淀方法论、本仓不维护独立业务工程的领域（`flutter`、`agent-engineering`）**不建 `product/` 目录**。
-- **原型与工程分离**：静态 HTML 交互原型归 `prototype/<项目>/`；运行、读码、修改、排障与实测结论归各自工程目录（`kotlin-app/`、`edge-ai/`），共用服务契约归 [shared/services](shared/services/docs/api.md)。
+- **教学知识**归 `docs/<domain>/`。领域 `README.md` 维护教学目录和规划，编号正文平铺，配图与互动组件放在 `assets/` 和 `widgets/`。阅读器只注册教学内容。
+- **产品与交互**归 `<项目>/docs/product/`，以 `README.md` 导航。业务行为、页面状态、异常和验收写在对应业务文档，跨模块规范只维护一份。
+- **工程架构**统一归 `<项目>/docs/architecture.md`。实践路线按需放在 `<项目>/docs/guide/`，读码、修改、排障、真机证据归 `<项目>/docs/`，项目进度从 `<项目>/README.md` 进入。
+- **可交互原型**统一归 `<项目>/prototype/`。产品文档直链页面或状态，预览与完整体验复用界面。变更行为时同步核对文档、入口和浏览器场景。共用服务契约归 [shared/services](shared/services/docs/api.md)。
 
 ---
 
 ## 三、按任务选择入口与协作节奏
 
-开始前检查工作区 `git status` 与本次授权范围。用户说“继续”时，先接续当前对话任务，再核对所属领域断点（端侧 AI 先看[当前进度](docs/edge-ai/README.md#edge-study-status)）。
+开始前检查工作区 `git status` 与本次授权范围。用户说“继续”时，先接续当前对话任务，再核对所属领域断点（端侧 AI 先看[当前进度](edge-ai/README.md)）。
 
 | 任务类型 | 先看哪里 / 执行方式 |
 | :--- | :--- |
 | **跨领域比较或导航维护** | [跨领域知识地图](docs/README.md) · 更新篇目只改所属领域 `README.md`，改书架只改 [shelves.mjs](tools/reader/shelves.mjs) |
 | **编写、修订或从项目沉淀知识文章** | 对应领域 `README.md` + 统一遵循 [tech-writing Skill](.agents/skills/tech-writing/SKILL.md)（先核实材料并定大纲，正文先行，配图后置，不重复写流程） |
 | **调整阅读器书架** | [reader-bookshelf Skill](.agents/skills/reader-bookshelf/SKILL.md) · [阅读器说明](tools/reader/README.md) |
-| **复盘或维护海港（Android）** | [海港协作约束](docs/android/product/README.md) · [海港原型](prototype/harbor/README.md) · [海港工程](kotlin-app/README.md) |
-| **评审或推进轻录（端侧 AI）** | [轻录产品](docs/edge-ai/product/product.md) · [交互设计](docs/edge-ai/product/design.md) · [轻录原型](prototype/edge-ai/README.md) · [工程架构](docs/edge-ai/product/architecture.md) · [工程入口](edge-ai/README.md) |
+| **复盘或维护海港（Android）** | [海港协作约束](kotlin-app/docs/product/README.md) · [海港架构](kotlin-app/docs/architecture.md) · [海港原型](kotlin-app/prototype/README.md) · [海港工程](kotlin-app/README.md) |
+| **评审或推进 KeepNote** | [项目入口](edge-ai/README.md) · [产品与交互](edge-ai/docs/product/README.md) · [原型](edge-ai/prototype/README.md) · [架构](edge-ai/docs/architecture.md) · [实践路线](edge-ai/docs/guide/curriculum.md) |
 | **端侧组件选型与真机排障** | 先写出能改变方案的具体判断 → 核对公开接口、运行条件与可观测边界 → 获授权后固定条件单变量实测并记录失败样本 |
 
 **协作分工**：

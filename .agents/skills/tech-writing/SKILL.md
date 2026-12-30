@@ -15,6 +15,7 @@ description: >-
 
 - 矢量配图工艺详见 [references/svg-guide.md](references/svg-guide.md)
 - 可选交互动画与沙盒工艺详见 [references/interactive-widgets.md](references/interactive-widgets.md)
+- 产品、架构、项目实践路线和 HTML 原型按[仓库规范](../../../AGENTS.md)归入所属项目，教学目录只收录知识正文与相关材料。
 - 阅读器书架注册归 [reader-bookshelf](../reader-bookshelf/SKILL.md)
 
 ---

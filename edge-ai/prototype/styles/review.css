@@ -1,0 +1,402 @@
+/* Review navigation lives outside the phone. */
+[hidden],
+.experience #catalog,
+.review .rail-head {
+  display: none !important;
+}
+/* One scroll container per side. Panel height never depends on the open sections. */
+#catalog {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.reviewer-rail,
+#catalog nav {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--ink3) transparent;
+}
+.reviewer-rail > * {
+  flex: none;
+}
+@media (min-width: 821px) {
+  .stage {
+    padding: 0;
+    --rail: clamp(192px, 20vw, 292px);
+  }
+  #catalog,
+  .reviewer-rail {
+    position: fixed;
+    inset-block: 0;
+    width: var(--rail);
+    background: color-mix(in srgb, var(--surface) 50%, var(--stage-bg));
+    padding: 24px clamp(10px, 1.45vw, 24px);
+    z-index: 1;
+  }
+  #catalog {
+    left: 0;
+    padding-right: 4px;
+    border-right: 1px solid var(--hairline-strong);
+  }
+  #catalog nav {
+    flex: 1;
+    padding-right: 6px;
+  }
+  .reviewer-rail {
+    right: 0;
+    border-left: 1px solid var(--hairline-strong);
+    padding-right: 10px;
+  }
+  #catalog header {
+    flex-wrap: wrap;
+  }
+  .rail-group-lbl {
+    font-size: 12px;
+    color: var(--ink2);
+  }
+  .rail-toggle-row,
+  .rail-btn {
+    font-size: 13px;
+  }
+  #previewInfo {
+    min-height: 164px;
+  }
+}
+#catalog header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 0 10px 18px;
+}
+#catalog b,
+.rail-brand {
+  font: 750 22px/1.25 var(--font-sans);
+  letter-spacing: -1px;
+}
+#catalog span,
+#reviewLinks > span {
+  font-size: 12px;
+  color: var(--ink2);
+}
+#catalog details {
+  border-top: 1px solid var(--hairline-strong);
+  padding: 6px 0;
+}
+#catalog summary {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px;
+  cursor: pointer;
+}
+#catalog a {
+  display: block;
+  padding: 9px 12px 9px 26px;
+  font-size: 13px;
+  color: var(--ink2);
+  border-radius: 10px;
+  text-decoration: none;
+}
+#catalog a:hover,
+.os-btn:hover {
+  background: var(--fill);
+}
+#catalog [aria-current] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+}
+#reviewLinks h2 {
+  font-size: 21px;
+  margin: 6px 0;
+  letter-spacing: -0.7px;
+}
+#reviewLinks p,
+.hint {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.6;
+  margin: 8px 0;
+}
+#reviewLinks a {
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+}
+#reviewLinks .switch-mode {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+}
+.events {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.os-btn {
+  background: var(--bg);
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 10px 0;
+}
+#mobileReview {
+  display: none;
+}
+#recordingBar {
+  margin: 6px 18px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 16px;
+  padding: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#recImport {
+  padding: 0 14px;
+}
+#homeBar,
+#statusBar {
+  cursor: pointer;
+  pointer-events: auto;
+}
+#homeBar:after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+.island {
+  display: none;
+}
+.os-content h2,
+.decision h2 {
+  margin: 4px 0 12px;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.os-content p,
+.decision p,
+.decision blockquote {
+  margin: 10px 0 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+}
+.options {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.options button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.source-list {
+  max-height: 34vh;
+  overflow: auto;
+}
+.source-list label,
+.decision label,
+.os-content label {
+  display: block;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.source-list input {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+.decision label > input:not([type='checkbox']),
+.os-content input {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg);
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 12px;
+  color-scheme: light dark;
+}
+.detail-extra {
+  font-size: 12px;
+  color: var(--ink2);
+  margin: 6px 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.detail-extra button {
+  flex-shrink: 0;
+  height: 32px;
+  color: var(--accent);
+}
+.ask-empty {
+  color: var(--ink2);
+  text-align: center;
+  font-size: 15px;
+  padding: 50px 0;
+  line-height: 2;
+}
+.ai-bubble small,
+.cal-card small {
+  display: block;
+  color: var(--ink2);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+.ai-bubble,
+.cal-title,
+.detail-h1,
+.bubble-q {
+  overflow-wrap: anywhere;
+}
+.refs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+}
+.refs button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 30px;
+}
+#scopeText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+#toast {
+  z-index: 110;
+}
+#modelsScroll .inset-row {
+  font-size: 14px;
+}
+#modelsScroll .inset-row span {
+  font-size: 12px;
+  color: var(--ink2);
+}
+@media (max-width: 820px) {
+  .review #catalog {
+    display: none;
+  }
+  #mobileReview {
+    display: block;
+    position: fixed;
+    z-index: 111;
+    right: 3px;
+    top: 43%;
+    background: #2049aa;
+    color: white;
+    padding: 8px 4px;
+    border-radius: 10px;
+    font-size: 11px;
+    writing-mode: vertical-rl;
+  }
+  .controls .stage {
+    overflow: hidden;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 6px;
+  }
+  .controls #catalog,
+  .controls .reviewer-rail {
+    display: flex;
+    width: 50%;
+    padding: 6px;
+  }
+  .controls .phone-wrap {
+    display: none;
+  }
+  .controls #catalog nav {
+    flex: 1;
+  }
+  .controls #catalog a {
+    padding-left: 12px;
+  }
+}
+@media (max-height: 715px) {
+  .rec-body {
+    padding-top: 68px;
+    padding-bottom: 16px;
+  }
+  .rec-clock {
+    font-size: 43px;
+  }
+  .rec-wave-wrap {
+    height: 82px;
+    margin: 12px -24px;
+  }
+  .rec-wave-cv {
+    height: 82px;
+  }
+}
+/* Keep the query scope visible when reading long answers. */
+#viewAsk {
+  padding-bottom: 154px;
+}
+#viewAsk .thread {
+  padding-bottom: 12px;
+}
+#viewAsk .scope-wrap {
+  position: sticky;
+  top: -1px;
+  background: var(--bg);
+  z-index: 5;
+  padding: 5px 0;
+}
+@media (min-width: 821px) {
+  .sub-tab-view {
+    margin-top: 45px;
+    padding-top: 15px;
+  }
+  #statusBar:not(.on-dark) {
+    background: linear-gradient(var(--bg) 72%, transparent);
+  }
+}
+#recImport[hidden] {
+  display: none;
+}
+#layerRec .rec-status {
+  color: #b6b6c1;
+}
+#layerRec .rec-status.warn {
+  color: #ff9f0a;
+}
+#detailScroll .detail-meta {
+  color: var(--ink2);
+}
+@media (max-width: 365px) {
+  .capture-dock {
+    gap: 5px;
+  }
+  .capture-dock .fab-glass:not(.fab-icon-only),
+  .capture-dock .fab-rec {
+    padding: 0 12px;
+  }
+}
+@media (max-height: 480px) {
+  .rec-body {
+    padding: 46px 18px 10px;
+    min-height: 0;
+  }
+  .rec-wave-wrap,
+  .rec-lyrics {
+    display: none;
+  }
+  .rec-mark-bar {
+    margin: 10px 0 4px;
+  }
+  .rec-deck {
+    margin-top: auto;
+  }
+}

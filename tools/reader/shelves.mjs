@@ -21,45 +21,6 @@ export const HOME_CONFIG = {
 
 export const SHELVES = [
   {
-    id: 'architecture',
-    name: '项目架构',
-    homeSummary: '海港与轻录的产品、交互、架构 ADR 与原型说明',
-    cover: { bg: '#874824', ink: '#ffdc98', plate: 'blueprint', layers: 3 },
-    eyebrow: '自研 Android 项目上游规范（支持离线 Mermaid 矢量渲染）',
-    heading: '项目产品、交互与工程架构文档',
-    desc: '汇总「海港 · 原生 Android」与「轻录 SnapNote · 端侧 AI」两个实战项目的产品方案、交互设计、工程架构决策与原型清单。',
-    source: {
-      kind: 'manifest',
-      baseFile: 'docs/README.md',
-      categories: [
-        {
-          id: 'arch-harbor',
-          title: '一、海港 Harbor · 原生 Android（已闭环）',
-          categoryName: '海港 Harbor',
-          subtitle: 'docs/android/product/ · 产品、交互与客户端工程架构',
-          items: [
-            { num: 'H1', slug: 'harbor-readme', file: 'docs/android/product/README.md', desc: '海港项目定位、核心协作约束与设计-架构-代码核对顺序。' },
-            { num: 'H2', slug: 'harbor-product', file: 'docs/android/product/product.md', desc: '海港 5-Tab 金融行情/资讯/交易产品需求与 S1–S14 核心场景。' },
-            { num: 'H3', slug: 'harbor-design', file: 'docs/android/product/design.md', desc: '视觉规范、组件状态、交互反馈与容错兜底设计契约。' },
-            { num: 'H4', slug: 'harbor-architecture', file: 'docs/android/product/architecture.md', desc: '模块依赖、三层作用域、WS 状态机、冷启动 DAG 与离线渲染架构图。' },
-          ],
-        },
-        {
-          id: 'arch-snapnote',
-          title: '二、轻录 SnapNote · 端侧 AI（当前实践）',
-          categoryName: '轻录 SnapNote',
-          subtitle: 'docs/edge-ai/product/ 与 prototype/edge-ai/ · 产品、交互、架构与原型',
-          items: [
-            { num: 'S1', slug: 'snapnote-product', file: 'docs/edge-ai/product/product.md', desc: '轻录 V1 纯离线方案：5 项精选原生能力、统一合成样本与 3 切片交付计划。' },
-            { num: 'S2', slug: 'snapnote-design', file: 'docs/edge-ai/product/design.md', desc: '轻录 4-Tab 信息架构、分享收件卡、前台录音状态机与 HITL 交互规范。' },
-            { num: 'S3', slug: 'snapnote-architecture', file: 'docs/edge-ai/product/architecture.md', desc: 'ADR、MaterialIngestor 与 RecordingService 边界、数据失效矩阵与取消排空。' },
-            { num: 'S4', slug: 'snapnote-prototype', file: 'prototype/edge-ai/README.md', desc: '轻录高保真原型说明与编码前待微调的 4 处增量清单。' },
-          ],
-        },
-      ],
-    },
-  },
-  {
     id: 'flutter',
     name: 'Flutter',
     homeSummary: 'Dart / 引擎底座到八大架构实战 · 纯 Markdown',
@@ -179,7 +140,7 @@ export const SHELVES = [
   {
     id: 'edge-ai',
     name: '端侧 AI',
-    homeSummary: '推理基础 8 篇 + 轻录端侧场景 10 篇规划',
+    homeSummary: '推理基础 8 篇 + 端侧场景 10 篇规划',
     cover: { bg: '#103f40', ink: '#9ee6cd', plate: 'chip', layers: 3 },
     eyebrow: '端侧 AI · 8 篇基础已定稿 + 10 篇应用场景规划',
     heading: 'Android 端侧 AI 知识地图（18 篇）',
@@ -187,12 +148,11 @@ export const SHELVES = [
     widgetsDir: 'docs/edge-ai/widgets',
     source: {
       kind: 'curriculum',
-      curriculumFile: 'docs/edge-ai/guide/curriculum.md',
+      curriculumFile: 'docs/edge-ai/README.md',
       articlesDir: 'docs/edge-ai',
-      stopHeadingMatch: /^##\s+七、/,
       sections: [
         {
-          id: 'edge-foundations',
+          id: 'foundations',
           headingMatch: /^##\s+三、/,
           title: '一、基础底座（已定稿）',
           categoryName: '基础底座',
@@ -204,7 +164,7 @@ export const SHELVES = [
           ],
         },
         {
-          id: 'edge-runtime',
+          id: 'runtime',
           headingMatch: /^##\s+四、/,
           title: '二、端侧推理底座与资源治理',
           categoryName: '推理与治理',
@@ -215,7 +175,7 @@ export const SHELVES = [
           ],
         },
         {
-          id: 'edge-multimodal',
+          id: 'multimodal',
           headingMatch: /^##\s+五、/,
           title: '三、多模态、检索与小模型受控执行',
           categoryName: '多模态与执行',
@@ -226,7 +186,7 @@ export const SHELVES = [
           ],
         },
         {
-          id: 'edge-evaluation',
+          id: 'evaluation',
           headingMatch: /^##\s+六、/,
           title: '四、真机性能剖析与端云协同',
           categoryName: '评测与演进',

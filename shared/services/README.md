@@ -1,6 +1,6 @@
 # 股票共享 mock 服务
 
-为[海港产品](../../docs/android/product/product.md)提供会话、自选、行情、K 线、资金流向、账户、委托与成交，以及社区图文和路演，通过 HTTP 和 WebSocket 供后续原生 App 使用。业务语义见[接口方案](docs/api.md)，源码分工见[src](src/README.md)。
+为[海港产品](../../kotlin-app/docs/product/product.md)提供会话、自选、行情、K 线、资金流向、账户、委托与成交，以及社区图文和路演，通过 HTTP 和 WebSocket 供海港客户端使用。业务语义见[接口方案](docs/api.md)，源码分工见[src](src/README.md)。
 
 ## 运行
 
@@ -11,7 +11,7 @@ npm --prefix shared/services ci
 npm --prefix shared/services start
 ```
 
-健康检查入口为 <http://127.0.0.1:4317/api/v1/health>。根路径提供静态预览入口，使用方式见[原型说明](../../prototype/README.md)。服务默认只监听本机回环地址，Ctrl+C 结束运行。端口占用时换一个端口：
+健康检查入口为 <http://127.0.0.1:4317/api/v1/health>。根路径提供静态预览入口，使用方式见[原型说明](../../kotlin-app/prototype/README.md)。服务默认只监听本机回环地址，Ctrl+C 结束运行。端口占用时换一个端口：
 
 ```bash
 STOCK_PORT=4318 npm --prefix shared/services start

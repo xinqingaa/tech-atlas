@@ -6,15 +6,14 @@
 
 所有书架统一声明在 [shelves.mjs](shelves.mjs) 中（数组顺序即首页与导航顺序，封面配色、图案预设、数据源模式全部配置驱动）。新增或调整书架请直接按 [reader-bookshelf Skill](../../.agents/skills/reader-bookshelf/SKILL.md) 操作——通常只需在 `shelves.mjs` 追加或调整配置并执行 `./read.sh check`，无需改动引擎代码、CSS 或模板。
 
-当前已注册书架：
+阅读器只编译根目录 `docs/` 的教学内容。项目资料从[仓库首页](../../README.md)进入。
 
 | 书架 | 真相源路径 | 数据源模式 | 内容说明 |
 | :--- | :--- | :--- | :--- |
-| **项目架构** | `docs/android/product/` + `docs/edge-ai/product/` + `prototype/edge-ai/README.md` | `manifest` | 8 篇海港与轻录上游产品、交互、架构与原型文档，Mermaid 离线编译为矢量 SVG |
 | **Flutter** | `docs/flutter/` | `readme-dir` | 11 篇纯 Markdown 正文（`00-1–00-3` 基础底座 + `01–08` 架构实战） |
 | **原生 Android** | `docs/android/` | `readme-dir` | 10 篇原理正文（`00-1–00-3` + `01–07`）+ 2 张全景图 + 27 张单篇矢量 SVG |
 | **Agent 工程** | `docs/agent-engineering/` | `readme-dir` | 14 篇方法论正文（`00-1–00-5` 基础底座 + `01–09` 高阶场景架构）+ 2 张全景图 + 14 张单篇矢量 SVG |
-| **端侧 AI** | `docs/edge-ai/guide/curriculum.md` + `docs/edge-ai/` | `curriculum` | 18 篇大纲地图（`00-1–00-8` 已定稿交互教材 + `01–10` 应用场景规划） |
+| **端侧 AI** | `docs/edge-ai/README.md` + `docs/edge-ai/` | `curriculum` | 18 篇大纲地图（`00-1–00-8` 已定稿交互教材 + `01–10` 应用场景规划） |
 
 ## 续读与调试
 

@@ -228,6 +228,8 @@ function buildCurriculumShelf(spec, routeBySource, configErrors) {
   if (!fs.existsSync(curAbs)) {
     configErrors.push(`shelves.mjs: shelf "${spec.id}" curriculumFile not found: ${src.curriculumFile}`);
   } else {
+    // The curriculum is exported as the shelf index, just like a directory README.
+    routeBySource.set(path.relative(REPO_ROOT, curAbs).split(path.sep).join('/'), `${spec.id}/index.html`);
     const raw = fs.readFileSync(curAbs, 'utf8');
     let activeBucket = null;
 

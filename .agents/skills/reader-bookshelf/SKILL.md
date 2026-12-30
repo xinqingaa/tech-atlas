@@ -30,7 +30,7 @@ description: >-
 ## 二、新增一个书架的 4 步 SOP
 
 1. **确认文档目录符合仓库约定**：
-   - 正文平铺在 `docs/<id>/`（按 `00-1-...md` / `01-...md` 命名便于自动排序与按前缀分组；仅当本仓有对应独立工程时才建 `docs/<id>/product/`）。
+   - 正文平铺在 `docs/<id>/`（按 `00-1-...md` / `01-...md` 命名便于自动排序与按前缀分组。只注册教学资料，项目文件按[仓库规范](../../../AGENTS.md)归属各工程）。
    - 若目录下有 `README.md` 索引表，确保文章链接列为 `[标题](文件名.md)`，后续列用 `|` 分隔（通用解析器自动兼容 2/3/4/5+ 列，单元格内分点用 `；` 或 `;` 隔开）。
 2. **在 [tools/reader/shelves.mjs](../../../tools/reader/shelves.mjs) 的 `SHELVES` 数组追加一条配置**：
    - `id` 只允许小写字母、数字和连字符（如 `rust`、`backend`、`flutter`），将生成 `/<id>/index.html` 与 `/<id>/<slug>.html`。
@@ -88,10 +88,11 @@ description: >-
 
 ### 2. `curriculum`（大纲驱动，支持“已成篇 + 待写”混合目录，如端侧 AI）
 
+- 大纲文件会导出为书架首页。正文引用其章节时，分组 `id` 要与大纲中的锚点一致，构建后从正文实际点回一次。
 - 必填字段：`curriculumFile`、`articlesDir`、`sections`（每项含 `id`、`headingMatch`、`title`、`categoryName`、`subtitle`、`descMode` (`'full' | 'first-clause'`)、`detailColumns`），可选 `stopHeadingMatch`。
 - 表格行按 `| **编号｜标题** | 列0 | 列1 | ... |` 解析，已存在的 `articlesDir/<编号>-*.md` 自动标记为 `已成篇` 并可跳转。
 
-### 3. `manifest`（显式文件清单分组，如项目架构）
+### 3. `manifest`（显式文件清单分组，供教学专题选用）
 
 - 必填字段：`baseFile`（解析卡片相对链接的基准路径）、`categories`（每组含 `id`、`title`、`categoryName`、`subtitle`、`items: [{ num, slug, file, desc, badge? }]`）。
 - 含 ```` ```mermaid ```` 代码块的文档默认徽章为 `含架构图`，否则为 `规范文档`。
@@ -101,7 +102,6 @@ description: >-
 ## 四、封面配色与预设图案（`cover`）
 
 - 已有书架配色参考（避免撞色）：
-  - `architecture`：`bg: '#874824'`, `ink: '#ffdc98'`, `plate: 'blueprint'`（棕橙蓝图）
   - `android`：`bg: '#243e65'`, `ink: '#a8d4ff'`, `plate: 'layers'`, `layers: 5`（靛蓝叠层）
   - `flutter`：`bg: '#0d4f86'`, `ink: '#9fd4ff'`, `plate: 'tree'`, `layers: 4`（天蓝组件树）
   - `agent-engineering`：`bg: '#3f2d63'`, `ink: '#d6c2ff'`, `plate: 'rings'`, `layers: 4`（深紫节点拓扑）
